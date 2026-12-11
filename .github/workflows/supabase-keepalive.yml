@@ -1,0 +1,25 @@
+name: Supabase despierto
+
+# El plan gratis de Supabase pausa el proyecto tras 7 días sin consultas; una lectura diaria lo evita.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: src/game/cloud.js
+          sparse-checkout-cone-mode: false
+      - name: Consulta a game_saves
+        run: |
+          URL=$(grep -oP "const URL_ = '\K[^']+" src/game/cloud.js)
+          KEY=$(grep -oP "const KEY = '\K[^']+" src/game/cloud.js)
+          curl -fsS --retry 3 --retry-delay 20 -H "apikey: $KEY" "$URL/rest/v1/game_saves?select=updated_at&limit=1"
