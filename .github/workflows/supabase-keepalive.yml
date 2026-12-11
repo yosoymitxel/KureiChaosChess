@@ -22,4 +22,7 @@ jobs:
         run: |
           URL=$(grep -oP "const URL_ = '\K[^']+" src/game/cloud.js)
           KEY=$(grep -oP "const KEY = '\K[^']+" src/game/cloud.js)
-          curl -fsS --retry 3 --retry-delay 20 -H "apikey: $KEY" "$URL/rest/v1/game_saves?select=updated_at&limit=1"
+          # anon no tiene permiso sobre game_saves: el 42501 lo responde Postgres, así que la consulta cuenta igual.
+          R=$(curl -sS --retry 3 --retry-delay 20 -H "apikey: $KEY" "$URL/rest/v1/game_saves?select=updated_at&limit=1")
+          echo "$R"
+          echo "$R" | grep -qE '^\[|"42501"'
