@@ -1,9 +1,10 @@
 name: Supabase despierto
 
-# El plan gratis de Supabase pausa el proyecto tras 7 días sin consultas; una lectura diaria lo evita.
+# El plan gratis de Supabase pausa el proyecto con poca actividad en 7 días. Una lectura rechazada al
+# día no alcanzó (se pausó el 13/12), así que son 6 rondas diarias de 3 lecturas que sí devuelven dato.
 on:
   schedule:
-    - cron: "17 9 * * *"
+    - cron: "17 1/4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,11 +19,14 @@ jobs:
         with:
           sparse-checkout: src/game/cloud.js
           sparse-checkout-cone-mode: false
-      - name: Consulta a game_saves
+      - name: Lecturas a public.ping()
         run: |
           URL=$(grep -oP "const URL_ = '\K[^']+" src/game/cloud.js)
           KEY=$(grep -oP "const KEY = '\K[^']+" src/game/cloud.js)
-          # anon no tiene permiso sobre game_saves: el 42501 lo responde Postgres, así que la consulta cuenta igual.
-          R=$(curl -sS --retry 3 --retry-delay 20 -H "apikey: $KEY" "$URL/rest/v1/game_saves?select=updated_at&limit=1")
-          echo "$R"
-          echo "$R" | grep -qE '^\[|"42501"'
+          for i in 1 2 3; do
+            if ! curl -fsS --retry 3 --retry-delay 20 -H "apikey: $KEY" "$URL/rest/v1/rpc/ping"; then
+              echo "::error::Supabase no responde. Si dice 'Could not resolve host', el proyecto está en pausa: hay que reactivarlo en el panel."
+              exit 1
+            fi
+            sleep 5
+          done
