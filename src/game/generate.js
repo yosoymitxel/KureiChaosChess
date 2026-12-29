@@ -532,7 +532,11 @@ function placeOnce(board, { modifier, isBoss, isMiniBoss, elite, seed, mutations
 
   mechOf(modifier)?.setup?.(pieces, board, rng);
   if (tune && mechOf(modifier)?.air) airArmy(pieces, board);
-  if (elite) protectElites(pieces, eliteVariants(floor ?? 0, totalFloors || 1));
+  if (elite) {
+    protectElites(pieces, eliteVariants(floor ?? 0, totalFloors || 1));
+    // Con más piezas de largo alcance, las reglas de élite pesaban más (el bot ganaba 1 de 100 en vez de 6): el rival cede dos.
+    if (tune) for (const p of pieces.filter((x) => x.color === 'dark' && !x.trait && !x.escort && ['rook', 'bishop', 'cannon'].includes(x.type)).slice(0, 2)) p.type = 'guard';
+  }
   applyMutations(pieces, mutations, 'light');
 
   if (bonuses?.promoteOne) { const p = pieces.find((p) => p.type === 'pawn' && p.color === 'light'); if (p) p.type = 'queen'; }

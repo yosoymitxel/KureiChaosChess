@@ -1,0 +1,20 @@
+/* Informe de balance del dueño (balance.html). */
+html, body { height: auto; overflow: auto; }
+#balance { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+#balance header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#balance h1 { margin: 0; font-size: 2rem; }
+#balance h2 { margin: 0 0 8px; font-size: 1.1rem; }
+#balance .panel { min-width: 0; padding: 16px; }
+#balance .segmented { justify-self: start; }
+#balance select { min-height: 44px; font: inherit; padding: 0 8px; }
+.totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 0; }
+.totals dt { font-size: .85rem; opacity: .85; }
+.totals dd { margin: 0; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#balance .note { margin: 0; font-size: .85rem; opacity: .85; max-width: 65ch; }
+#balance .empty { margin: 0; }
+.scroll { overflow-x: auto; }
+#balance table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+#balance th, #balance td { padding: 8px 10px; text-align: right; white-space: nowrap; border-top: 1px solid var(--paper-3); }
+#balance thead th { border-top: 0; font-size: .8rem; }
+#balance tr > :first-child { text-align: left; position: sticky; left: 0; background: var(--paper-2); }
+#balance tr.few td { opacity: .6; }

@@ -122,6 +122,15 @@ export default {
     'achGroup.Tienda': 'Shop',
     'achGroup.Largo plazo': 'Long haul',
     'achGroup.Secretos': 'Secrets',
+    // Balance data
+    'share.title': 'Help balance the game?',
+    'share.what': 'With your permission, each match sends a summary: table, turns, pieces you could move, cards and result.',
+    'share.not': 'It never includes your name, your email or anything that identifies you. Change it any time in Settings.',
+    'share.yes': 'Yes, send',
+    'share.no': "Don't send",
+    'share.section': 'Balance data',
+    'share.toggle': 'Send match summaries',
+    'share.hint': 'Table, turns, cards and result, with no name or email. They help fix dull or unfair levels.',
     // Setup
     'setup.title': 'Set the table',
     'setup.floor': 'Floor {n}',

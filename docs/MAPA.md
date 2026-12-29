@@ -1,9 +1,22 @@
 # Mapa de símbolos (generado por tools/regen-mapa.mjs, no editar)
 
-## src/core/rng.js (12L)
+## src/balance.js (71L)
+src/balance.js:9 pct
+src/balance.js:10 num
+src/balance.js:11 FEW
+src/balance.js:12 BANDS
+src/balance.js:13 EXP
+src/balance.js:14 name
+src/balance.js:16 VIEWS
+src/balance.js:22 Table
+src/balance.js:30 Report
+src/balance.js:54 ERRORS
+src/balance.js:58 App
+## src/core/rng.js (25L)
 src/core/rng.js:2 +mulberry32
 src/core/rng.js:10 +pickFrom
-src/core/rng.js:11 +randomSeed
+src/core/rng.js:14 +secureRandom
+src/core/rng.js:24 +randomSeed
 ## src/data/bosses.js (37L)
 src/data/bosses.js:6 +BOSSES
 src/data/bosses.js:36 +BOSS_IDS
@@ -58,15 +71,16 @@ src/data/pickups.js:18 +PICKUPS_PER_BOARD
 src/data/pickups.js:19 +PICKUPS_EVERY
 src/data/pickups.js:20 +PICKUPS_MAX
 src/data/pickups.js:23 +dropPickups
-## src/data/pieces.js (31L)
+## src/data/pieces.js (33L)
 src/data/pieces.js:6 +PIECES
 src/data/pieces.js:21 EXTRA_PATTERNS
 src/data/pieces.js:23 +PIECE_TYPES
-src/data/pieces.js:25 +MINOR_TYPES
-src/data/pieces.js:26 +PIECE_NAMES
-src/data/pieces.js:27 +PIECE_VALUE
-src/data/pieces.js:28 +PIECE_RULES
-src/data/pieces.js:30 +MOVE_NAMES
+src/data/pieces.js:25 +LONG_RANGE
+src/data/pieces.js:27 +MINOR_TYPES
+src/data/pieces.js:28 +PIECE_NAMES
+src/data/pieces.js:29 +PIECE_VALUE
+src/data/pieces.js:30 +PIECE_RULES
+src/data/pieces.js:32 +MOVE_NAMES
 ## src/data/pixel-src.js (5L)
 src/data/pixel-src.js:4 +pixelSrc
 ## src/data/scenarios.js (618L)
@@ -89,7 +103,7 @@ src/data/scenarios.js:451 freeTiles
 src/data/scenarios.js:513 WITCH_MOVES
 src/data/scenarios.js:555 BOMB_SHAPES
 src/data/scenarios.js:608 +buildScenario
-## src/data/sfx-samples.js (115L)
+## src/data/sfx-samples.js (147L)
 src/data/sfx-samples.js:3 +SFX_SAMPLES
 ## src/data/themes.js (126L)
 src/data/themes.js:9 +THEMES
@@ -153,6 +167,19 @@ src/game/backup.js:240 +importSave
 src/game/backup.js:249 SLOT_KEYS
 src/game/backup.js:251 +slotSnapshot
 src/game/backup.js:258 +slotRestore
+## src/game/balance-log.js (61L)
+src/game/balance-log.js:11 +BALANCE_VERSION
+src/game/balance-log.js:12 +LOW_MOBILITY
+src/game/balance-log.js:13 MAX_THINK
+src/game/balance-log.js:16 live
+src/game/balance-log.js:17 pending
+src/game/balance-log.js:19 send
+src/game/balance-log.js:20 +logBalance
+src/game/balance-log.js:27 +askBalance
+src/game/balance-log.js:28 +answerBalance
+src/game/balance-log.js:30 experience
+src/game/balance-log.js:31 table
+src/game/balance-log.js:38 +trackMatch
 ## src/game/barrier.js (111L)
 src/game/barrier.js:2 +N
 src/game/barrier.js:4 +DIFFS
@@ -257,7 +284,7 @@ src/game/bomber.js:208 +act
 src/game/bomber.js:231 +tick
 src/game/bomber.js:251 judge
 src/game/bomber.js:259 +step
-## src/game/boss-powers.js (121L)
+## src/game/boss-powers.js (123L)
 src/game/boss-powers.js:10 ev
 src/game/boss-powers.js:11 ring
 src/game/boss-powers.js:17 on
@@ -267,9 +294,10 @@ src/game/boss-powers.js:27 away
 src/game/boss-powers.js:31 inBoard
 src/game/boss-powers.js:34 AIM
 src/game/boss-powers.js:51 DO
-src/game/boss-powers.js:80 POWER_COLOR
-src/game/boss-powers.js:83 SIGN
-src/game/boss-powers.js:93 +bossPower
+src/game/boss-powers.js:81 POWER_SFX
+src/game/boss-powers.js:82 POWER_COLOR
+src/game/boss-powers.js:85 SIGN
+src/game/boss-powers.js:95 +bossPower
 ## src/game/bowling.js (107L)
 src/game/bowling.js:4 +LAUNCH_COLS
 src/game/bowling.js:7 +DIFFS
@@ -336,7 +364,7 @@ src/game/checkers.js:70 clone
 src/game/checkers.js:74 score
 src/game/checkers.js:76 search
 src/game/checkers.js:91 +botMove
-## src/game/cloud.js (143L)
+## src/game/cloud.js (150L)
 src/game/cloud.js:6 URL_
 src/game/cloud.js:7 KEY
 src/game/cloud.js:8 SESSION
@@ -349,19 +377,20 @@ src/game/cloud.js:20 BASE
 src/game/cloud.js:21 +cloudMarkSynced
 src/game/cloud.js:28 keep
 src/game/cloud.js:30 call
-src/game/cloud.js:40 toSession
-src/game/cloud.js:42 +cloudUser
-src/game/cloud.js:45 session
-src/game/cloud.js:54 +signIn
-src/game/cloud.js:58 +signUp
-src/game/cloud.js:62 +signOut
-src/game/cloud.js:69 lastCode
-src/game/cloud.js:71 +cloudStopped
-src/game/cloud.js:72 saved
-src/game/cloud.js:74 +cloudUpload
-src/game/cloud.js:85 +cloudAutoSave
-src/game/cloud.js:105 +cloudPeek
-src/game/cloud.js:114 +cloudAutoPull
+src/game/cloud.js:41 +rpc
+src/game/cloud.js:47 toSession
+src/game/cloud.js:49 +cloudUser
+src/game/cloud.js:52 session
+src/game/cloud.js:61 +signIn
+src/game/cloud.js:65 +signUp
+src/game/cloud.js:69 +signOut
+src/game/cloud.js:76 lastCode
+src/game/cloud.js:78 +cloudStopped
+src/game/cloud.js:79 saved
+src/game/cloud.js:81 +cloudUpload
+src/game/cloud.js:92 +cloudAutoSave
+src/game/cloud.js:112 +cloudPeek
+src/game/cloud.js:121 +cloudAutoPull
 ## src/game/connect4.js (109L)
 src/game/connect4.js:2 +ROWS
 src/game/connect4.js:4 +emptyGrid
@@ -380,18 +409,18 @@ src/game/connect4.js:91 +botColumn
 ## src/game/crown.js (10L)
 src/game/crown.js:3 +crownable
 src/game/crown.js:5 +crown
-## src/game/daily.js (71L)
-src/game/daily.js:10 KEY
-src/game/daily.js:11 read
-src/game/daily.js:12 write
-src/game/daily.js:15 +dayKey
-src/game/daily.js:16 +loadDaily
-src/game/daily.js:22 +dailyReady
-src/game/daily.js:28 +dailySlot
-src/game/daily.js:30 pick
-src/game/daily.js:35 pickCard
-src/game/daily.js:38 +rollDaily
-src/game/daily.js:57 +claimDaily
+## src/game/daily.js (72L)
+src/game/daily.js:11 KEY
+src/game/daily.js:12 read
+src/game/daily.js:13 write
+src/game/daily.js:16 +dayKey
+src/game/daily.js:17 +loadDaily
+src/game/daily.js:23 +dailyReady
+src/game/daily.js:29 +dailySlot
+src/game/daily.js:31 pick
+src/game/daily.js:36 pickCard
+src/game/daily.js:39 +rollDaily
+src/game/daily.js:58 +claimDaily
 ## src/game/difficulty.js (124L)
 src/game/difficulty.js:9 +floorTier
 src/game/difficulty.js:13 BAND
@@ -447,35 +476,44 @@ src/game/fusion.js:21 at
 src/game/fusion.js:23 spawn
 src/game/fusion.js:35 +slide
 src/game/fusion.js:66 canMove
-## src/game/generate.js (456L)
-src/game/generate.js:10 +generateMap
-src/game/generate.js:80 LESSONS
-src/game/generate.js:87 +lessonText
-src/game/generate.js:90 +tutorialMap
-src/game/generate.js:99 SHAPES
-src/game/generate.js:102 +generateBoard
-src/game/generate.js:158 +addTerrain
-src/game/generate.js:179 BACK_RANK
-src/game/generate.js:186 SECOND_RANK
-src/game/generate.js:193 pawnRank
-src/game/generate.js:194 centered
-src/game/generate.js:198 FORMATIONS
-src/game/generate.js:205 FORMATION_POOL
-src/game/generate.js:209 DEPLOYS
-src/game/generate.js:215 DEPLOY_POOL
-src/game/generate.js:216 spread
-src/game/generate.js:223 nextId
-src/game/generate.js:225 +reserveIds
-src/game/generate.js:226 +makePiece
-src/game/generate.js:234 +ELITE_RULES
-src/game/generate.js:238 +eliteVariants
-src/game/generate.js:244 protectElites
-src/game/generate.js:259 ensureRare
-src/game/generate.js:270 strikesSoon
-src/game/generate.js:275 quickThreats
-src/game/generate.js:285 +placePieces
-src/game/generate.js:296 placeOnce
-src/game/generate.js:420 +placeBoss
+## src/game/generate.js (587L)
+src/game/generate.js:11 +generateMap
+src/game/generate.js:81 LESSONS
+src/game/generate.js:88 +lessonText
+src/game/generate.js:91 +tutorialMap
+src/game/generate.js:100 SHAPES
+src/game/generate.js:103 +generateBoard
+src/game/generate.js:159 +addTerrain
+src/game/generate.js:180 BACK_RANK
+src/game/generate.js:187 SECOND_RANK
+src/game/generate.js:194 pawnRank
+src/game/generate.js:195 centered
+src/game/generate.js:199 FORMATIONS
+src/game/generate.js:206 FORMATION_POOL
+src/game/generate.js:210 DEPLOYS
+src/game/generate.js:216 DEPLOY_POOL
+src/game/generate.js:217 spread
+src/game/generate.js:224 nextId
+src/game/generate.js:226 +reserveIds
+src/game/generate.js:227 +makePiece
+src/game/generate.js:235 +ELITE_RULES
+src/game/generate.js:239 +eliteVariants
+src/game/generate.js:245 protectElites
+src/game/generate.js:260 ensureRare
+src/game/generate.js:271 strikesSoon
+src/game/generate.js:276 quickThreats
+src/game/generate.js:286 +placePieces
+src/game/generate.js:312 +farQuota
+src/game/generate.js:313 +minMobile
+src/game/generate.js:314 +MIN_MOVES
+src/game/generate.js:317 +mobility
+src/game/generate.js:322 flows
+src/game/generate.js:326 armyEditor
+src/game/generate.js:354 addRange
+src/game/generate.js:384 +airArmy
+src/game/generate.js:405 openHoles
+src/game/generate.js:426 placeOnce
+src/game/generate.js:551 +placeBoss
 ## src/game/golf.js (271L)
 src/game/golf.js:6 +CELL
 src/game/golf.js:7 +W
@@ -636,7 +674,7 @@ src/game/mates.js:60 +captureMove
 src/game/mates.js:67 +mateKeys
 src/game/mates.js:83 +solve
 src/game/mates.js:87 +defend
-## src/game/mechanics.js (350L)
+## src/game/mechanics.js (351L)
 src/game/mechanics.js:16 ev
 src/game/mechanics.js:17 free
 src/game/mechanics.js:18 small
@@ -647,9 +685,9 @@ src/game/mechanics.js:29 has
 src/game/mechanics.js:30 retype
 src/game/mechanics.js:31 chicks
 src/game/mechanics.js:33 +MECHANICS
-src/game/mechanics.js:330 safeHeir
-src/game/mechanics.js:336 shot
-src/game/mechanics.js:349 +mechOf
+src/game/mechanics.js:331 safeHeir
+src/game/mechanics.js:337 shot
+src/game/mechanics.js:350 +mechOf
 ## src/game/outbreak.js (162L)
 src/game/outbreak.js:9 TYPES
 src/game/outbreak.js:10 DOSES
@@ -868,75 +906,75 @@ src/game/water.js:39 +addWaterSeed
 src/game/water.js:40 +addBoat
 src/game/water.js:41 +waterKoiHungry
 src/game/water.js:42 +waterFeed
-## src/game/zen.js (391L)
-src/game/zen.js:8 KEY
-src/game/zen.js:9 read
-src/game/zen.js:10 write
-src/game/zen.js:12 +ZEN_KINDS
-src/game/zen.js:13 +ZEN_NAMES
-src/game/zen.js:14 +ZEN_BASE
-src/game/zen.js:15 +ZEN_MAX
-src/game/zen.js:19 bloomMs
-src/game/zen.js:22 +BASE_GRID
-src/game/zen.js:29 +BASE_KEYS
-src/game/zen.js:31 +cellKey
-src/game/zen.js:32 +parseKey
-src/game/zen.js:34 +expandCost
-src/game/zen.js:40 +blankZen
-src/game/zen.js:45 withBase
-src/game/zen.js:57 seedsOf
-src/game/zen.js:59 +loadZen
-src/game/zen.js:76 movedPot
-src/game/zen.js:77 +saveZen
-src/game/zen.js:81 +lakeBox
-src/game/zen.js:83 +lakeRect
-src/game/zen.js:84 inRect
-src/game/zen.js:85 +inLake
-src/game/zen.js:87 inYard
-src/game/zen.js:88 fitsWater
-src/game/zen.js:99 +cellType
-src/game/zen.js:110 lit
-src/game/zen.js:117 growth
-src/game/zen.js:124 capOf
-src/game/zen.js:128 +zenStage
-src/game/zen.js:137 +potCracked
-src/game/zen.js:139 +zenFix
-src/game/zen.js:146 +zenSow
-src/game/zen.js:157 +zenWater
-src/game/zen.js:165 +zenWaterAround
-src/game/zen.js:173 +digWait
-src/game/zen.js:177 +zenDig
-src/game/zen.js:184 relocate
-src/game/zen.js:191 +zenBreak
-src/game/zen.js:200 +zenHarvest
-src/game/zen.js:223 +zenExpand
-src/game/zen.js:239 +zenClear
-src/game/zen.js:246 +zenStore
-src/game/zen.js:264 +zenLake
-src/game/zen.js:272 clearDug
-src/game/zen.js:277 +moveWait
-src/game/zen.js:278 +zenMove
-src/game/zen.js:291 +zenMovePond
-src/game/zen.js:298 +zenPlace
-src/game/zen.js:312 +addZenItem
-src/game/zen.js:321 +LEAF_MS
-src/game/zen.js:322 +LEAF_MAX
-src/game/zen.js:323 +LEAF_COINS
-src/game/zen.js:324 +zenLeaves
-src/game/zen.js:334 +zenBushes
-src/game/zen.js:351 +zenSweep
-src/game/zen.js:354 SKY_KEY
-src/game/zen.js:355 +ZEN_SKIES
-src/game/zen.js:356 +SKY_SPAN
-src/game/zen.js:357 +zenSky
-src/game/zen.js:365 +zenSkyMatch
-src/game/zen.js:368 +BUTTERFLY_MS
-src/game/zen.js:369 +butterflyGift
-src/game/zen.js:374 +addZenSeeds
-src/game/zen.js:381 +pickSeed
-src/game/zen.js:389 +koiHungry
-src/game/zen.js:390 +feedKoi
-## src/i18n/en.js (1394L)
+## src/game/zen.js (392L)
+src/game/zen.js:9 KEY
+src/game/zen.js:10 read
+src/game/zen.js:11 write
+src/game/zen.js:13 +ZEN_KINDS
+src/game/zen.js:14 +ZEN_NAMES
+src/game/zen.js:15 +ZEN_BASE
+src/game/zen.js:16 +ZEN_MAX
+src/game/zen.js:20 bloomMs
+src/game/zen.js:23 +BASE_GRID
+src/game/zen.js:30 +BASE_KEYS
+src/game/zen.js:32 +cellKey
+src/game/zen.js:33 +parseKey
+src/game/zen.js:35 +expandCost
+src/game/zen.js:41 +blankZen
+src/game/zen.js:46 withBase
+src/game/zen.js:58 seedsOf
+src/game/zen.js:60 +loadZen
+src/game/zen.js:77 movedPot
+src/game/zen.js:78 +saveZen
+src/game/zen.js:82 +lakeBox
+src/game/zen.js:84 +lakeRect
+src/game/zen.js:85 inRect
+src/game/zen.js:86 +inLake
+src/game/zen.js:88 inYard
+src/game/zen.js:89 fitsWater
+src/game/zen.js:100 +cellType
+src/game/zen.js:111 lit
+src/game/zen.js:118 growth
+src/game/zen.js:125 capOf
+src/game/zen.js:129 +zenStage
+src/game/zen.js:138 +potCracked
+src/game/zen.js:140 +zenFix
+src/game/zen.js:147 +zenSow
+src/game/zen.js:158 +zenWater
+src/game/zen.js:166 +zenWaterAround
+src/game/zen.js:174 +digWait
+src/game/zen.js:178 +zenDig
+src/game/zen.js:185 relocate
+src/game/zen.js:192 +zenBreak
+src/game/zen.js:201 +zenHarvest
+src/game/zen.js:224 +zenExpand
+src/game/zen.js:240 +zenClear
+src/game/zen.js:247 +zenStore
+src/game/zen.js:265 +zenLake
+src/game/zen.js:273 clearDug
+src/game/zen.js:278 +moveWait
+src/game/zen.js:279 +zenMove
+src/game/zen.js:292 +zenMovePond
+src/game/zen.js:299 +zenPlace
+src/game/zen.js:313 +addZenItem
+src/game/zen.js:322 +LEAF_MS
+src/game/zen.js:323 +LEAF_MAX
+src/game/zen.js:324 +LEAF_COINS
+src/game/zen.js:325 +zenLeaves
+src/game/zen.js:335 +zenBushes
+src/game/zen.js:352 +zenSweep
+src/game/zen.js:355 SKY_KEY
+src/game/zen.js:356 +ZEN_SKIES
+src/game/zen.js:357 +SKY_SPAN
+src/game/zen.js:358 +zenSky
+src/game/zen.js:366 +zenSkyMatch
+src/game/zen.js:369 +BUTTERFLY_MS
+src/game/zen.js:370 +butterflyGift
+src/game/zen.js:375 +addZenSeeds
+src/game/zen.js:382 +pickSeed
+src/game/zen.js:390 +koiHungry
+src/game/zen.js:391 +feedKoi
+## src/i18n/en.js (1398L)
 ## src/i18n/index.js (46L)
 src/i18n/index.js:5 +LANGS
 src/i18n/index.js:7 saved
@@ -1075,15 +1113,15 @@ src/lab/proto/diamond-game.js:14 +createDiamondBoard
 src/lab/proto/diamond-game.js:27 +createDiamondPieces
 src/lab/proto/diamond-game.js:40 +createDiamondMatch
 ## src/main.js (7L)
-## src/ui/app.js (430L)
-src/ui/app.js:37 REST_CARDS
-src/ui/app.js:42 BAG_CARDS
-src/ui/app.js:49 shuffle3
-src/ui/app.js:51 MINI_PRIZES
-src/ui/app.js:52 ONE_SHOT
-src/ui/app.js:54 +App
-src/ui/app.js:386 MutationReveal
-src/ui/app.js:402 AchievementToast
+## src/ui/app.js (443L)
+src/ui/app.js:39 REST_CARDS
+src/ui/app.js:44 BAG_CARDS
+src/ui/app.js:51 shuffle3
+src/ui/app.js:60 MINI_PRIZES
+src/ui/app.js:61 ONE_SHOT
+src/ui/app.js:63 +App
+src/ui/app.js:399 MutationReveal
+src/ui/app.js:415 AchievementToast
 ## src/ui/board-fx.js (64L)
 src/ui/board-fx.js:7 wait
 src/ui/board-fx.js:11 +playFx
@@ -1092,7 +1130,7 @@ src/ui/board-fx.js:53 +playMech
 src/ui/coins.js:6 reduced
 src/ui/coins.js:8 +flyCoins
 src/ui/coins.js:25 +popSeed
-## src/ui/components.js (293L)
+## src/ui/components.js (295L)
 src/ui/components.js:13 +ThemeLook
 src/ui/components.js:21 +Topbar
 src/ui/components.js:38 +holdRepeat
@@ -1105,14 +1143,14 @@ src/ui/components.js:120 +MiniTools
 src/ui/components.js:170 +ConfirmButton
 src/ui/components.js:181 +BossCard
 src/ui/components.js:194 +useEnter
-src/ui/components.js:202 Card
-src/ui/components.js:219 KIND_LABEL
-src/ui/components.js:220 +RARITY_LABEL
-src/ui/components.js:224 +CardFace
-src/ui/components.js:238 +CardPick
-src/ui/components.js:264 +TurnBanner
-src/ui/components.js:276 +FilterMenu
-src/ui/components.js:287 +Toggle
+src/ui/components.js:204 Card
+src/ui/components.js:221 KIND_LABEL
+src/ui/components.js:222 +RARITY_LABEL
+src/ui/components.js:226 +CardFace
+src/ui/components.js:240 +CardPick
+src/ui/components.js:266 +TurnBanner
+src/ui/components.js:278 +FilterMenu
+src/ui/components.js:289 +Toggle
 ## src/ui/demos.js (31L)
 src/ui/demos.js:10 +pieceDemo
 src/ui/demos.js:15 +mutationDemo
@@ -1248,13 +1286,13 @@ src/ui/screens/gallery.js:26 ThemeGroup
 src/ui/screens/gallery.js:41 RULE
 src/ui/screens/gallery.js:42 Locked
 src/ui/screens/gallery.js:44 +GalleryScreen
-## src/ui/screens/game.js (944L)
-src/ui/screens/game.js:35 SIDE_NAME
-src/ui/screens/game.js:38 pieceName
-src/ui/screens/game.js:40 TIPS
-src/ui/screens/game.js:49 cardEffect
-src/ui/screens/game.js:63 +GameScreen
-src/ui/screens/game.js:915 EndOverlay
+## src/ui/screens/game.js (951L)
+src/ui/screens/game.js:36 SIDE_NAME
+src/ui/screens/game.js:39 pieceName
+src/ui/screens/game.js:41 TIPS
+src/ui/screens/game.js:50 cardEffect
+src/ui/screens/game.js:64 +GameScreen
+src/ui/screens/game.js:922 EndOverlay
 ## src/ui/screens/golf.js (201L)
 src/ui/screens/golf.js:13 css
 src/ui/screens/golf.js:15 NAMES
@@ -1290,13 +1328,16 @@ src/ui/screens/minis.js:8 +MinisScreen
 src/ui/screens/outbreak.js:17 wait
 src/ui/screens/outbreak.js:18 css
 src/ui/screens/outbreak.js:20 +OutbreakScreen
-## src/ui/screens/overlays.js (128L)
-src/ui/screens/overlays.js:19 closeOnBackdrop
-src/ui/screens/overlays.js:20 useEscape
-src/ui/screens/overlays.js:27 +ResumeOverlay
-src/ui/screens/overlays.js:38 +PauseOverlay
-src/ui/screens/overlays.js:70 +HowToOverlay
-src/ui/screens/overlays.js:94 +DailyOverlay
+## src/ui/screens/overlays.js (178L)
+src/ui/screens/overlays.js:20 closeOnBackdrop
+src/ui/screens/overlays.js:21 useEscape
+src/ui/screens/overlays.js:28 +ResumeOverlay
+src/ui/screens/overlays.js:40 +ShareOverlay
+src/ui/screens/overlays.js:53 +PauseOverlay
+src/ui/screens/overlays.js:85 +HowToOverlay
+src/ui/screens/overlays.js:110 DL_SOUND
+src/ui/screens/overlays.js:111 CountUp
+src/ui/screens/overlays.js:125 +DailyOverlay
 ## src/ui/screens/queens.js (51L)
 src/ui/screens/queens.js:11 +QueensScreen
 ## src/ui/screens/scenario.js (36L)
@@ -1318,21 +1359,21 @@ src/ui/screens/scenario.js:32 +MatesScreen
 src/ui/screens/scenario.js:33 +ClockScreen
 src/ui/screens/scenario.js:34 +WitchScreen
 src/ui/screens/scenario.js:35 +BombsScreen
-## src/ui/screens/setup.js (409L)
+## src/ui/screens/setup.js (407L)
 src/ui/screens/setup.js:17 SIDES
-src/ui/screens/setup.js:25 MechPicker
-src/ui/screens/setup.js:39 PrefsCard
-src/ui/screens/setup.js:57 VERSUS_ROUNDS
-src/ui/screens/setup.js:58 VERSUS_SIZES
-src/ui/screens/setup.js:59 VERSUS_SHAPES
-src/ui/screens/setup.js:60 VersusCard
-src/ui/screens/setup.js:94 +SetupScreen
-src/ui/screens/setup.js:148 +SettingsScreen
-src/ui/screens/setup.js:220 Backup
-src/ui/screens/setup.js:293 ProgressChoice
-src/ui/screens/setup.js:311 Slots
-src/ui/screens/setup.js:332 Cloud
-## src/ui/screens/shop.js (181L)
+src/ui/screens/setup.js:24 MechPicker
+src/ui/screens/setup.js:38 PrefsCard
+src/ui/screens/setup.js:56 VERSUS_ROUNDS
+src/ui/screens/setup.js:57 VERSUS_SIZES
+src/ui/screens/setup.js:58 VERSUS_SHAPES
+src/ui/screens/setup.js:59 VersusCard
+src/ui/screens/setup.js:92 +SetupScreen
+src/ui/screens/setup.js:142 +SettingsScreen
+src/ui/screens/setup.js:218 Backup
+src/ui/screens/setup.js:291 ProgressChoice
+src/ui/screens/setup.js:309 Slots
+src/ui/screens/setup.js:330 Cloud
+## src/ui/screens/shop.js (184L)
 src/ui/screens/shop.js:18 CARD_LIST
 src/ui/screens/shop.js:20 +ShopScreen
 ## src/ui/screens/tenpin.js (133L)
@@ -1351,13 +1392,13 @@ src/ui/screens/turn-minis.js:16 +PdodgeScreen
 src/ui/screens/turn-minis.js:17 +ParkourScreen
 src/ui/screens/turn-minis.js:18 +BlasterScreen
 src/ui/screens/turn-minis.js:19 +HordeScreen
-## src/ui/screens/water.js (163L)
+## src/ui/screens/water.js (179L)
 src/ui/screens/water.js:20 water
 src/ui/screens/water.js:21 KINDS
 src/ui/screens/water.js:22 MASS
 src/ui/screens/water.js:23 mins
 src/ui/screens/water.js:25 +WaterScreen
-## src/ui/screens/zen.js (716L)
+## src/ui/screens/zen.js (727L)
 src/ui/screens/zen.js:20 ETAPAS
 src/ui/screens/zen.js:22 TOOLS
 src/ui/screens/zen.js:30 STORE
@@ -1376,44 +1417,44 @@ src/ui/screens/zen.js:52 SAND_RAMP
 src/ui/screens/zen.js:53 OUT
 src/ui/screens/zen.js:57 potArt
 src/ui/screens/zen.js:67 +ZenScreen
-## src/ui/sfx.js (420L)
+## src/ui/sfx.js (477L)
 src/ui/sfx.js:7 +SFX_VOLUMES
 src/ui/sfx.js:14 JITTER
 src/ui/sfx.js:15 RECIPES
-src/ui/sfx.js:196 +SFX_NAMES
-src/ui/sfx.js:198 enabled
-src/ui/sfx.js:199 level
-src/ui/sfx.js:200 ctx
-src/ui/sfx.js:201 master
-src/ui/sfx.js:202 ambient
-src/ui/sfx.js:203 noiseBuf
-src/ui/sfx.js:205 ensureCtx
-src/ui/sfx.js:219 noiseBuffer
-src/ui/sfx.js:228 playLayer
-src/ui/sfx.js:258 +setSfxEnabled
-src/ui/sfx.js:262 +setSfxVolume
-src/ui/sfx.js:269 +playSfx
-src/ui/sfx.js:292 last
-src/ui/sfx.js:297 SAMPLE_GAIN
-src/ui/sfx.js:303 buffers
-src/ui/sfx.js:305 ready
-src/ui/sfx.js:308 fetched
-src/ui/sfx.js:312 loadSamples
-src/ui/sfx.js:320 playSample
-src/ui/sfx.js:334 +MUSIC_MOODS
-src/ui/sfx.js:335 +MUSIC_TRACKS
-src/ui/sfx.js:336 MUSIC_GAIN
-src/ui/sfx.js:337 tracks
-src/ui/sfx.js:338 scene
-src/ui/sfx.js:339 musicOn
-src/ui/sfx.js:340 track
-src/ui/sfx.js:345 +setMusicScene
-src/ui/sfx.js:353 +setMusicEnabled
-src/ui/sfx.js:359 +startAmbient
-src/ui/sfx.js:380 +stopAmbient
-src/ui/sfx.js:395 +JINGLES
-src/ui/sfx.js:396 +playJingle
-src/ui/sfx.js:417 +sfxState
+src/ui/sfx.js:252 +SFX_NAMES
+src/ui/sfx.js:254 enabled
+src/ui/sfx.js:255 level
+src/ui/sfx.js:256 ctx
+src/ui/sfx.js:257 master
+src/ui/sfx.js:258 ambient
+src/ui/sfx.js:259 noiseBuf
+src/ui/sfx.js:261 ensureCtx
+src/ui/sfx.js:275 noiseBuffer
+src/ui/sfx.js:284 playLayer
+src/ui/sfx.js:314 +setSfxEnabled
+src/ui/sfx.js:318 +setSfxVolume
+src/ui/sfx.js:325 +playSfx
+src/ui/sfx.js:348 last
+src/ui/sfx.js:353 SAMPLE_GAIN
+src/ui/sfx.js:360 buffers
+src/ui/sfx.js:362 ready
+src/ui/sfx.js:365 fetched
+src/ui/sfx.js:369 loadSamples
+src/ui/sfx.js:377 playSample
+src/ui/sfx.js:391 +MUSIC_MOODS
+src/ui/sfx.js:392 +MUSIC_TRACKS
+src/ui/sfx.js:393 MUSIC_GAIN
+src/ui/sfx.js:394 tracks
+src/ui/sfx.js:395 scene
+src/ui/sfx.js:396 musicOn
+src/ui/sfx.js:397 track
+src/ui/sfx.js:402 +setMusicScene
+src/ui/sfx.js:410 +setMusicEnabled
+src/ui/sfx.js:416 +startAmbient
+src/ui/sfx.js:437 +stopAmbient
+src/ui/sfx.js:452 +JINGLES
+src/ui/sfx.js:453 +playJingle
+src/ui/sfx.js:474 +sfxState
 ## src/ui/table-kit.js (122L)
 src/ui/table-kit.js:6 +tableKit
 src/ui/table-kit.js:34 +slingshot
@@ -1422,56 +1463,55 @@ src/ui/table-kit.js:93 homography
 src/ui/table-kit.js:111 +toTable
 ## src/ui/water-thumb.js (39L)
 src/ui/water-thumb.js:7 +Thumb
-## src/ui/zen-art.js (266L)
-src/ui/zen-art.js:8 +HEAD
-src/ui/zen-art.js:14 +chipArt
-src/ui/zen-art.js:16 f
-src/ui/zen-art.js:19 +px
-src/ui/zen-art.js:20 BASE
-src/ui/zen-art.js:24 +POT
-src/ui/zen-art.js:29 +SOIL
-src/ui/zen-art.js:32 sprig
-src/ui/zen-art.js:46 ROMERO_TIPS
-src/ui/zen-art.js:49 leaf
-src/ui/zen-art.js:50 SALVIA_ROSETTE
-src/ui/zen-art.js:51 WHORLS
-src/ui/zen-art.js:52 salviaSpike
-src/ui/zen-art.js:64 LAV_STEMS
-src/ui/zen-art.js:65 lavLeaves
-src/ui/zen-art.js:67 lavStem
-src/ui/zen-art.js:74 +plantArt
-src/ui/zen-art.js:89 shore
-src/ui/zen-art.js:90 loop
-src/ui/zen-art.js:96 ROCK
+## src/ui/zen-art.js (265L)
+src/ui/zen-art.js:9 +HEAD
+src/ui/zen-art.js:15 +chipArt
+src/ui/zen-art.js:17 f
+src/ui/zen-art.js:20 +px
+src/ui/zen-art.js:21 BASE
+src/ui/zen-art.js:25 +POT
+src/ui/zen-art.js:30 +SOIL
+src/ui/zen-art.js:33 sprig
+src/ui/zen-art.js:47 ROMERO_TIPS
+src/ui/zen-art.js:50 leaf
+src/ui/zen-art.js:51 SALVIA_ROSETTE
+src/ui/zen-art.js:52 WHORLS
+src/ui/zen-art.js:53 salviaSpike
+src/ui/zen-art.js:65 LAV_STEMS
+src/ui/zen-art.js:66 lavLeaves
+src/ui/zen-art.js:68 lavStem
+src/ui/zen-art.js:75 +plantArt
+src/ui/zen-art.js:90 shore
+src/ui/zen-art.js:91 loop
 src/ui/zen-art.js:97 STONES
 src/ui/zen-art.js:101 rock
-src/ui/zen-art.js:105 KOI
-src/ui/zen-art.js:107 +pondInside
-src/ui/zen-art.js:110 +pondArt
-src/ui/zen-art.js:125 +MOSS
-src/ui/zen-art.js:134 +STEP
-src/ui/zen-art.js:141 +LANTERN
-src/ui/zen-art.js:157 MAPLE
-src/ui/zen-art.js:158 VEINS
-src/ui/zen-art.js:159 maple
-src/ui/zen-art.js:160 +mapleLeaf
-src/ui/zen-art.js:161 +BRANCH
-src/ui/zen-art.js:169 +BUTTERFLY
-src/ui/zen-art.js:177 +CAN
-src/ui/zen-art.js:188 +SHEARS
-src/ui/zen-art.js:194 +SHOVEL
-src/ui/zen-art.js:199 +POUCH
-src/ui/zen-art.js:206 GLOVE_GRID
-src/ui/zen-art.js:211 GLOVE_PAL
-src/ui/zen-art.js:212 gloveCell
-src/ui/zen-art.js:213 glovePx
-src/ui/zen-art.js:217 +GLOVE
-src/ui/zen-art.js:227 +rakeArt
-src/ui/zen-art.js:244 +PICKUP_ART
-src/ui/zen-art.js:249 +boardPond
-src/ui/zen-art.js:254 +stoneArt
-src/ui/zen-art.js:260 +ITEM_ART
-src/ui/zen-art.js:265 +KOI_ART
+src/ui/zen-art.js:106 KOI
+src/ui/zen-art.js:108 +pondInside
+src/ui/zen-art.js:111 +pondArt
+src/ui/zen-art.js:124 +MOSS
+src/ui/zen-art.js:133 +STEP
+src/ui/zen-art.js:140 +LANTERN
+src/ui/zen-art.js:156 MAPLE
+src/ui/zen-art.js:157 VEINS
+src/ui/zen-art.js:158 maple
+src/ui/zen-art.js:159 +mapleLeaf
+src/ui/zen-art.js:160 +BRANCH
+src/ui/zen-art.js:168 +BUTTERFLY
+src/ui/zen-art.js:176 +CAN
+src/ui/zen-art.js:187 +SHEARS
+src/ui/zen-art.js:193 +SHOVEL
+src/ui/zen-art.js:198 +POUCH
+src/ui/zen-art.js:205 GLOVE_GRID
+src/ui/zen-art.js:210 GLOVE_PAL
+src/ui/zen-art.js:211 gloveCell
+src/ui/zen-art.js:212 glovePx
+src/ui/zen-art.js:216 +GLOVE
+src/ui/zen-art.js:226 +rakeArt
+src/ui/zen-art.js:243 +PICKUP_ART
+src/ui/zen-art.js:248 +boardPond
+src/ui/zen-art.js:253 +stoneArt
+src/ui/zen-art.js:259 +ITEM_ART
+src/ui/zen-art.js:264 +KOI_ART
 ## src/view/board-view.js (1289L)
 src/view/board-view.js:18 +pixelArt
 src/view/board-view.js:20 +WITCH
@@ -1622,6 +1662,8 @@ src/view/weather-fx.js:379 lampX
 src/view/weather-fx.js:380 dust
 src/view/weather-fx.js:391 +LAMP
 src/view/weather-fx.js:398 +WEATHER_FX
+## css/balance.css (21L)
+css/balance.css:1 /* Informe de balance del dueño (balance.html).
 ## css/base.css (292L)
 css/base.css:1 /* Reset, typography, browser surfaces and shared components.
 css/base.css:22 /* Icon() pinta las dos versiones; cada mesa muestra la suya (p
@@ -1709,7 +1751,7 @@ css/pixel.css:85 /* Sombra de la pieza y koi del estanque del tablero, sin degra
 css/pixel.css:87 /* Fichas de damas (bolos, damas, Conecta 4): disco escalonado 
 css/pixel.css:90 /* El ::before va fuera de :is(), que no admite pseudoelementos
 ## css/proto-diamond.css (83L)
-## css/screens.css (1810L)
+## css/screens.css (1830L)
 css/screens.css:1 /* Screen layouts: menu, map, setup/settings, rewards, game HUD
 css/screens.css:3 /* Curtain wipe between screens: the one authored transition of
 css/screens.css:12 /* Menu: asymmetric, the diorama is the focal point and the tit
@@ -1775,19 +1817,19 @@ css/screens.css:655 /* The hole: a dark well cut into the board, so tokens read 
 css/screens.css:662 /* La ficha fantasma asoma en la casilla donde caería tu próxim
 css/screens.css:666 /* La ficha cuadrada del minijuego, versión lista: misma forma 
 css/screens.css:668 /* Jardín Zen: un karesansui sobre la mesa. Marco de madera, ar
-css/screens.css:676 /* El cantero arranca en 4×4 y crece hasta 8×8: la pantalla man
-css/screens.css:694 /* Clima del jardín: la nieve se posa en todo el cantero; la ll
-css/screens.css:707 /* Las luciérnagas y los efectos pasan del borde del cantero si
-css/screens.css:715 /* En el cantero cada objeto deja aire a los lados: macetas vec
-css/screens.css:717 /* Centrado como las macetas: mismo margen a cada lado (.zn-tra
-css/screens.css:719 /* Luz del farol: las nueve casillas que acelera, recortada por
-css/screens.css:723 /* Las plantas se mecen despacio, cada una a su ritmo (--d).
-css/screens.css:726 /* Burbuja de necesidad, como en PvZ: gota si falta riego, tije
-css/screens.css:739 /* Maceta con planta: anclada a su base, sombra de contacto en 
-css/screens.css:746 /* Descalzado con la pala: se levanta un poco, listo para el gu
-css/screens.css:751 /* Esmalte de la maceta y color de la flor por especie; la vací
-css/screens.css:775 /* Estanque: orilla de musgo, agua con hondura, koi, nenúfares,
-css/screens.css:779 /* Las piedras vectoriales de Kenney son claras para el granito
+css/screens.css:677 /* El cantero arranca en 4×4 y crece hasta 8×8: la pantalla man
+css/screens.css:695 /* Clima del jardín: la nieve se posa en todo el cantero; la ll
+css/screens.css:708 /* Las luciérnagas y los efectos pasan del borde del cantero si
+css/screens.css:716 /* En el cantero cada objeto deja aire a los lados: macetas vec
+css/screens.css:718 /* Centrado como las macetas: mismo margen a cada lado (.zn-tra
+css/screens.css:720 /* Luz del farol: las nueve casillas que acelera, recortada por
+css/screens.css:724 /* Las plantas se mecen despacio, cada una a su ritmo (--d).
+css/screens.css:727 /* Burbuja de necesidad, como en PvZ: gota si falta riego, tije
+css/screens.css:740 /* Maceta con planta: anclada a su base, sombra de contacto en 
+css/screens.css:747 /* Descalzado con la pala: se levanta un poco, listo para el gu
+css/screens.css:752 /* Esmalte de la maceta y color de la flor por especie; la vací
+css/screens.css:776 /* Estanque: orilla de musgo, agua con hondura, koi, nenúfares,
+css/screens.css:780 /* Las piedras vectoriales de Kenney son claras para el granito
 css/screens.css:789 /* Estanque vivo (src/view/pond.js): el lienzo llena el agua; e
 css/screens.css:799 /* Musgo, pisadera y farol.
 css/screens.css:810 /* Piedras de la tierra nueva: canto rodado con la cara al sol 
@@ -1829,78 +1871,79 @@ css/screens.css:1034 /* En el teléfono la escena y el panel se apilan con su al
 css/screens.css:1051 /* Semillas en la tienda: la flor recortada sobre el verde del 
 css/screens.css:1066 /* Fila de tienda en teléfono: el nombre y la descripción ocupa
 css/screens.css:1079 /* Tienda en pantalla ancha: el catálogo de cartas a la izquier
-css/screens.css:1097 /* Logros: progreso total, grupos con barra y rejilla de fichas
-css/screens.css:1116 /* El logro que se tocó en la Galería destella al llegar.
-css/screens.css:1122 /* Aviso de logro: la ficha sube desde el borde inferior y se v
-css/screens.css:1145 /* La bomba del cañón enemigo lleva su color y un aro carmesí, 
-css/screens.css:1147 /* Puerta de salida, como la del NES: un portón de piedra que s
-css/screens.css:1153 /* Duelo: arena de papel con dos peanas en diagonal, como los c
-css/screens.css:1173 /* La barra baja de golpe y deja detrás, un instante, el trozo 
-css/screens.css:1192 /* Fusión: bandeja de madera con huecos; cada ficha es una losa
-css/screens.css:1230 /* Tablero del Bomberman con cuerpo: la losa del cantero, celda
-css/screens.css:1238 /* El marco de losa: el mismo para el tablero de minijuego (Boa
-css/screens.css:1257 /* La figura va SOBRE su peana: sin z-index la peana la tapaba 
-css/screens.css:1270 /* En la fila del fondo la figura se contiene para que la cabez
-css/screens.css:1285 /* Matamarcianos: la bola en vuelo, las vidas y el mando de dos
-css/screens.css:1290 /* Tu fila, marcada: pisarla cuesta una vida.
-css/screens.css:1297 /* Hockey de mesa: un tablero de 6×10 hace de mesa, la banda es
-css/screens.css:1310 /* Rayas de la mesa: la central, el círculo de saque y el área 
-css/screens.css:1319 /* Lo que se mueve: origen arriba a la izquierda y el script po
-css/screens.css:1323 /* La peana es la huella que choca; la torre se alza sobre ella
-css/screens.css:1334 /* Regla de los siete segundos: los tres últimos, el disco parp
-css/screens.css:1342 /* La mesa es alta: en el teléfono el escenario le da más alto 
-css/screens.css:1345 /* Píxel: losas del tema en las casillas y lo redondo, octógono
-css/screens.css:1354 /* La cámara de Ajustes (Cenital, Mesa, Épica) inclina también 
-css/screens.css:1360 /* Solo las mesas de física (hockey, golf, billar), mucho menos
-css/screens.css:1367 /* Billar: la mesa del hockey con banda de madera ancha (como e
-css/screens.css:1373 /* Bolos: la pista del billar con canaletas y línea de tiro; lo
-css/screens.css:1377 /* Los bolos, de pie como en el tablero: peana pequeña y figura
-css/screens.css:1384 /* Papa caliente: la mesa del billar redondo con piezas; la bom
-css/screens.css:1390 /* La bomba es la de Bomberman (.bm-bomb), con la mecha en segu
-css/screens.css:1392 /* Billar redondo: mesa circular con casillas de tablero, cuatr
-css/screens.css:1403 /* Tronera: agujero hondo con aro de latón, todo dentro de su c
-css/screens.css:1407 /* Fichas, bolas y lanzador son la ficha de damas (.bm-tok) vis
-css/screens.css:1418 /* Píxel: sin curvas en todo el juego; la mesa redonda es un cí
-css/screens.css:1421 /* En píxel, la banda es un aro escalonado (máscara de 40×40 ca
-css/screens.css:1426 /* En píxel, la tronera es un círculo dibujado en píxeles (12×1
-css/screens.css:1428 /* Golf de mesa: la misma mesa del hockey con suelos (arena, hi
-css/screens.css:1430 /* Lo que asoma por encima de la fila de arriba (banderín, figu
-css/screens.css:1447 /* Banderín: mástil de tinta y gallardete bermellón, dibujado e
-css/screens.css:1462 /* Peón levantado mientras se arrastra, y la casilla a la que i
-css/screens.css:1466 /* La valla cae en su sitio con un golpe seco.
-css/screens.css:1479 /* El aro de vida del tablero (pc-hp) a escala de casilla, dent
-css/screens.css:1483 /* En pantallas bajas el tablero vale más que el chrome: menos 
-css/screens.css:1485 /* En el teléfono la compra se aprieta a una fila de ficha y pr
-css/screens.css:1491 /* Reloj de turno (minis cronometrados): barra que se vacía; en
-css/screens.css:1497 /* Estado de los minis sobre la losa: ficha de monedas y contad
-css/screens.css:1500 /* Contadores en fila: un punto por unidad; apagado queda lo ga
-css/screens.css:1504 /* La última oleada es la horda: su punto es un banderín bermel
-css/screens.css:1506 /* Carriles de lanzamiento: velo claro (--zone), distinto del v
-css/screens.css:1508 /* El número del carril en su esquina: es la tecla que lo lanza
-css/screens.css:1510 /* La bolera es apaisada: su escenario no reserva el alto pensa
-css/screens.css:1514 /* La línea roja del original: hasta ahí se lanza.
-css/screens.css:1516 /* La ficha que rueda va como elemento para que Motion la pueda
-css/screens.css:1517 /* La ficha es una pieza de damas vista en perspectiva: disco c
-css/screens.css:1527 /* Cara o cruz: la misma ficha, de canto a cara; marfil por del
-css/screens.css:1545 /* Avance de la oleada con el banderín de la horda al 70 %.
-css/screens.css:1552 /* La cinta: las fichas que vienen, la primera se lanza al toca
-css/screens.css:1564 /* Copias de un paso ya jugado: la pieza que cae y la ficha que
-css/screens.css:1569 /* Selector de mecánicas de la run: favorita en latón, vetada t
-css/screens.css:1573 /* «Ver todo»: fichas de una línea; el estado lo dicen el color
-css/screens.css:1583 /* Mobile-first repair: keep the game surface visible instead o
-css/screens.css:1614 /* The animation lab must give its remaining viewport to the li
-css/screens.css:1656 /* Móvil: «Cómo se juega» va arriba a la derecha, a la altura d
-css/screens.css:1673 /* Copia de seguridad (Ajustes): el código se pega en un recuad
-css/screens.css:1686 /* Botones de Perfil y Copia: tres por fila, icono arriba, sin 
-css/screens.css:1697 /* Semilla que suelta algo del tablero (popSeed): flota sobre t
-css/screens.css:1708 /* Reference APK renderer: a separate green/pixel signature, di
-css/screens.css:1723 /* Mando de teledirigido (Jardín de Agua y carrera de barquitos
-css/screens.css:1729 /* Jardín de Agua: el estanque entero en un marco de madera, co
-css/screens.css:1738 /* Carrera de barquitos: el estanque en vertical, con orilla e 
-css/screens.css:1756 /* Nitro: el botón de herramienta del jardín, con el mismo relo
-css/screens.css:1767 /* Mando: al manejar se esconde el panel (el agua ocupa su siti
-css/screens.css:1780 /* Entrar a pantalla completa: el agua crece desde su sitio.
-css/screens.css:1784 /* En el PC el selector de jardines sube a la barra de arriba: 
-css/screens.css:1789 /* Regalo diario: tira de 7 (el último, cofre) y lo que trajo.
+css/screens.css:1086 /* En angosto las columnas se deshacen: mano, cartas, semillas,
+css/screens.css:1099 /* Logros: progreso total, grupos con barra y rejilla de fichas
+css/screens.css:1118 /* El logro que se tocó en la Galería destella al llegar.
+css/screens.css:1124 /* Aviso de logro: la ficha sube desde el borde inferior y se v
+css/screens.css:1147 /* La bomba del cañón enemigo lleva su color y un aro carmesí, 
+css/screens.css:1149 /* Puerta de salida, como la del NES: un portón de piedra que s
+css/screens.css:1155 /* Duelo: arena de papel con dos peanas en diagonal, como los c
+css/screens.css:1175 /* La barra baja de golpe y deja detrás, un instante, el trozo 
+css/screens.css:1194 /* Fusión: bandeja de madera con huecos; cada ficha es una losa
+css/screens.css:1232 /* Tablero del Bomberman con cuerpo: la losa del cantero, celda
+css/screens.css:1240 /* El marco de losa: el mismo para el tablero de minijuego (Boa
+css/screens.css:1259 /* La figura va SOBRE su peana: sin z-index la peana la tapaba 
+css/screens.css:1272 /* En la fila del fondo la figura se contiene para que la cabez
+css/screens.css:1287 /* Matamarcianos: la bola en vuelo, las vidas y el mando de dos
+css/screens.css:1292 /* Tu fila, marcada: pisarla cuesta una vida.
+css/screens.css:1299 /* Hockey de mesa: un tablero de 6×10 hace de mesa, la banda es
+css/screens.css:1312 /* Rayas de la mesa: la central, el círculo de saque y el área 
+css/screens.css:1321 /* Lo que se mueve: origen arriba a la izquierda y el script po
+css/screens.css:1325 /* La peana es la huella que choca; la torre se alza sobre ella
+css/screens.css:1336 /* Regla de los siete segundos: los tres últimos, el disco parp
+css/screens.css:1344 /* La mesa es alta: en el teléfono el escenario le da más alto 
+css/screens.css:1347 /* Píxel: losas del tema en las casillas y lo redondo, octógono
+css/screens.css:1356 /* La cámara de Ajustes (Cenital, Mesa, Épica) inclina también 
+css/screens.css:1362 /* Solo las mesas de física (hockey, golf, billar), mucho menos
+css/screens.css:1369 /* Billar: la mesa del hockey con banda de madera ancha (como e
+css/screens.css:1375 /* Bolos: la pista del billar con canaletas y línea de tiro; lo
+css/screens.css:1379 /* Los bolos, de pie como en el tablero: peana pequeña y figura
+css/screens.css:1386 /* Papa caliente: la mesa del billar redondo con piezas; la bom
+css/screens.css:1392 /* La bomba es la de Bomberman (.bm-bomb), con la mecha en segu
+css/screens.css:1394 /* Billar redondo: mesa circular con casillas de tablero, cuatr
+css/screens.css:1405 /* Tronera: agujero hondo con aro de latón, todo dentro de su c
+css/screens.css:1409 /* Fichas, bolas y lanzador son la ficha de damas (.bm-tok) vis
+css/screens.css:1420 /* Píxel: sin curvas en todo el juego; la mesa redonda es un cí
+css/screens.css:1423 /* En píxel, la banda es un aro escalonado (máscara de 40×40 ca
+css/screens.css:1428 /* En píxel, la tronera es un círculo dibujado en píxeles (12×1
+css/screens.css:1430 /* Golf de mesa: la misma mesa del hockey con suelos (arena, hi
+css/screens.css:1432 /* Lo que asoma por encima de la fila de arriba (banderín, figu
+css/screens.css:1449 /* Banderín: mástil de tinta y gallardete bermellón, dibujado e
+css/screens.css:1464 /* Peón levantado mientras se arrastra, y la casilla a la que i
+css/screens.css:1468 /* La valla cae en su sitio con un golpe seco.
+css/screens.css:1481 /* El aro de vida del tablero (pc-hp) a escala de casilla, dent
+css/screens.css:1485 /* En pantallas bajas el tablero vale más que el chrome: menos 
+css/screens.css:1487 /* En el teléfono la compra se aprieta a una fila de ficha y pr
+css/screens.css:1493 /* Reloj de turno (minis cronometrados): barra que se vacía; en
+css/screens.css:1499 /* Estado de los minis sobre la losa: ficha de monedas y contad
+css/screens.css:1502 /* Contadores en fila: un punto por unidad; apagado queda lo ga
+css/screens.css:1506 /* La última oleada es la horda: su punto es un banderín bermel
+css/screens.css:1508 /* Carriles de lanzamiento: velo claro (--zone), distinto del v
+css/screens.css:1510 /* El número del carril en su esquina: es la tecla que lo lanza
+css/screens.css:1512 /* La bolera es apaisada: su escenario no reserva el alto pensa
+css/screens.css:1516 /* La línea roja del original: hasta ahí se lanza.
+css/screens.css:1518 /* La ficha que rueda va como elemento para que Motion la pueda
+css/screens.css:1519 /* La ficha es una pieza de damas vista en perspectiva: disco c
+css/screens.css:1529 /* Cara o cruz: la misma ficha, de canto a cara; marfil por del
+css/screens.css:1547 /* Avance de la oleada con el banderín de la horda al 70 %.
+css/screens.css:1554 /* La cinta: las fichas que vienen, la primera se lanza al toca
+css/screens.css:1566 /* Copias de un paso ya jugado: la pieza que cae y la ficha que
+css/screens.css:1571 /* Selector de mecánicas de la run: favorita en latón, vetada t
+css/screens.css:1575 /* «Ver todo»: fichas de una línea; el estado lo dicen el color
+css/screens.css:1585 /* Mobile-first repair: keep the game surface visible instead o
+css/screens.css:1616 /* The animation lab must give its remaining viewport to the li
+css/screens.css:1658 /* Móvil: «Cómo se juega» va arriba a la derecha, a la altura d
+css/screens.css:1675 /* Copia de seguridad (Ajustes): el código se pega en un recuad
+css/screens.css:1688 /* Botones de Perfil y Copia: tres por fila, icono arriba, sin 
+css/screens.css:1699 /* Semilla que suelta algo del tablero (popSeed): flota sobre t
+css/screens.css:1710 /* Reference APK renderer: a separate green/pixel signature, di
+css/screens.css:1725 /* Mando de teledirigido (Jardín de Agua y carrera de barquitos
+css/screens.css:1731 /* Jardín de Agua: el estanque entero en un marco de madera, co
+css/screens.css:1741 /* Carrera de barquitos: el estanque en vertical, con orilla e 
+css/screens.css:1760 /* Nitro: el botón de herramienta del jardín, con el mismo relo
+css/screens.css:1771 /* Mando: al manejar se esconde el panel (el agua ocupa su siti
+css/screens.css:1784 /* Entrar a pantalla completa: el agua crece desde su sitio.
+css/screens.css:1788 /* En el PC el selector de jardines sube a la barra de arriba: 
+css/screens.css:1793 /* Regalo diario: tira de 7 (el último, cofre) y lo que trajo.
 ## css/tokens.css (51L)
 css/tokens.css:1 /* Design tokens. Reasons for each choice live in DESIGN.md.

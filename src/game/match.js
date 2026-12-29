@@ -394,7 +394,7 @@ function cheapestAttacker(match, mover, row, col, hits) {
 // Greedy bot: captures by value, centralisation, pressure on the enemy royal. The rival profile
 // (difficulty.js) dials what it sees, what it protects and how often it blunders.
 // Partida a medias, guardable en localStorage (salir al mapa o al menú y volver a entrar).
-const STATE = ['current', 'movesThisTurn', 'turn', 'eliminated', 'quietTurns', 'bonusMoves', 'turnBonus', 'cardUsed', 'doom', 'mech', 'bossPlan', 'bossTurns'];
+const STATE = ['current', 'movesThisTurn', 'turn', 'eliminated', 'quietTurns', 'bonusMoves', 'turnBonus', 'cardUsed', 'doom', 'mech', 'bossPlan', 'bossTurns', 'tally'];
 const toJSON = (v) => JSON.stringify(v, (_, x) => (x instanceof Set ? { $set: [...x] } : x instanceof Map ? { $map: [...x] } : x));
 const fromJSON = (s) => JSON.parse(s, (_, x) => (x?.$set ? new Set(x.$set) : x?.$map ? new Map(x.$map) : x));
 export function freezeMatch(match, dealt) {

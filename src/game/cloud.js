@@ -27,14 +27,21 @@ export const cloudMarkSynced = (at, code) => {
 };
 const keep = (s) => { try { s ? localStorage.setItem(SESSION, JSON.stringify(s)) : localStorage.removeItem(SESSION); } catch {} return s; };
 
-async function call(path, { method = 'GET', body, token, prefer } = {}) {
+async function call(path, { method = 'GET', body, token, prefer, keepalive } = {}) {
   const headers = { apikey: KEY, 'Content-Type': 'application/json' };
   if (token) headers.Authorization = 'Bearer ' + token;
   if (prefer) headers.Prefer = prefer;
-  const res = await fetch(URL_ + path, { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout?.(10000) });
+  const res = await fetch(URL_ + path, { method, headers, body: body && JSON.stringify(body), keepalive, signal: AbortSignal.timeout?.(10000) });
   const data = res.status === 204 ? null : await res.json().catch(() => null);
   if (!res.ok) throw Object.assign(new Error(data?.msg || data?.message || data?.error_description || 'HTTP ' + res.status), { code: data?.error_code || data?.code, status: res.status });
   return data;
+}
+
+// Función de la base. Con `signed`, en nombre de la cuenta abierta (sin sesión, error 'auth').
+export async function rpc(name, body, { signed, keepalive } = {}) {
+  const token = signed ? (await session())?.token : undefined;
+  if (signed && !token) throw new Error('auth');
+  return call('/rest/v1/rpc/' + name, { method: 'POST', body, token, keepalive });
 }
 
 const toSession = (d) => d?.access_token && keep({ token: d.access_token, refresh: d.refresh_token, until: Date.now() + (d.expires_in - 60) * 1000, id: d.user.id, email: d.user.email });

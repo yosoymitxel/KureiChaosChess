@@ -36,6 +36,20 @@ export function ResumeOverlay({ onContinue, onRestart, onClose }) {
   </div>`;
 }
 
+// Aviso de los datos de balance (src/game/balance-log.js): sale una vez, tras la primera partida, y hasta contestar no se envía nada.
+export function ShareOverlay({ onAnswer }) {
+  useEscape(() => onAnswer(false));
+  return html`<div class="overlay">
+    <div class="panel pause share" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <h1 id="share-title">${t('share.title', '¿Ayudas a equilibrar el juego?')}</h1>
+      <p>${t('share.what', 'Con tu permiso, cada partida envía un resumen: mesa, turnos, piezas que podías mover, cartas y resultado.')}</p>
+      <p>${t('share.not', 'No lleva tu nombre, tu correo ni nada que te identifique. Se cambia cuando quieras en Ajustes.')}</p>
+      <button class="btn primary" autofocus onClick=${() => onAnswer(true)}>${t('share.yes', 'Sí, enviar')}</button>
+      <button class="btn" onClick=${() => onAnswer(false)}>${t('share.no', 'No enviar')}</button>
+    </div>
+  </div>`;
+}
+
 export function PauseOverlay({ onResume, onRestart, onExit, onMenu, onAbandon, onHowTo, settings, setSettings }) {
   useEscape(onResume);
   const full = useFullscreen();

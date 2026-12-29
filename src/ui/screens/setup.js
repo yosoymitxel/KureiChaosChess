@@ -205,6 +205,10 @@ export function SettingsScreen({ settings, setSettings, onBack }) {
         </div>
       </section>
       <section class="panel setup-card" data-enter><${FilterMenu} value=${settings.filter} onChange=${set('filter')} /></section>
+      <section class="panel setup-card set-share" data-enter>
+        <h2>${t('share.section', 'Datos de balance')}</h2>
+        <${Toggle} on=${!!settings.share} onChange=${set('share')} label=${t('share.toggle', 'Enviar resúmenes de partida')} hint=${t('share.hint', 'Mesa, turnos, cartas y resultado, sin nombre ni correo. Sirven para corregir niveles aburridos o injustos.')} />
+      </section>
       <${Backup} />
     </div>
   </div>`;

@@ -25,6 +25,9 @@ todo se puede hacer con un dedo, con ratón o con teclado, y la run se guarda so
 
 ## Verdad del producto
 
-- No hay cuentas, servidores, tienda ni datos de terceros. Todo se guarda en `localStorage`.
+- La partida se guarda en `localStorage`. La cuenta con correo es opcional y solo sirve para llevar la partida a otro aparato (Supabase).
+- Datos de balance: solo con permiso del jugador (aviso tras la primera partida, interruptor en Ajustes) sale un resumen por
+  partida: mesa, turnos, movilidad, cartas y resultado. Sin usuario, aparato ni hora. Detalle en `docs/BALANCE.md`.
+- No hay publicidad ni rastreadores de terceros.
 - Los números que se muestran (piezas, vidas, turnos) salen del estado real de la partida.
 - No hay testimonios, estadísticas inventadas ni enlaces a páginas que no existan.

@@ -7,8 +7,9 @@ import { MenuScreen } from './screens/menu.js';
 import { MapScreen } from './screens/map.js';
 import { SetupScreen, SettingsScreen } from './screens/setup.js';
 import { GameScreen } from './screens/game.js';
-import { HowToOverlay, ResumeOverlay, DailyOverlay } from './screens/overlays.js';
+import { HowToOverlay, ResumeOverlay, DailyOverlay, ShareOverlay } from './screens/overlays.js';
 import { loadDaily, dailyReady } from '../game/daily.js';
+import { logBalance, askBalance, answerBalance } from '../game/balance-log.js';
 import { setFullscreen } from './fullscreen.js';
 import { setSfxEnabled, setSfxVolume, setMusicEnabled, startAmbient, setMusicScene, playSfx } from './sfx.js';
 import { MinisScreen } from './screens/minis.js';
@@ -271,6 +272,7 @@ export function App() {
 
   // Minigame inside the run: a win unlocks it and pays a prize; a loss just spends the node.
   const onMiniEnd = (won) => {
+    logBalance('mini', { mod: node.modifier, won: !!won, run: true, diff: floorTier(node.floor, run.map.floors), floor: node.floor });
     if (!won) { setRun(completeNode({ ...run, miniOpen: undefined }, node)); return goTo('map'); }
     award('mini_won');
     if (floorTier(node.floor, run.map.floors) === 'dificil') { award('mini_hard'); if (collect('hardMinis', node.modifier) >= 3) award('hard_trio'); }
@@ -291,6 +293,7 @@ export function App() {
   const leaveMini = Object.assign(() => onMiniEnd(false), { confirm: t('mini.leaveLoses', 'Salir cuenta como derrota. Pulsa otra vez') });
 
   const onReward = (card) => {
+    if (['mutation', 'tactic', 'bag', 'rest', 'mini'].includes(reward.kind)) logBalance('pick', { pool: reward.kind, offered: reward.cards.map((c) => c.id), id: card.id, floor: node.floor });
     if (reward.kind === 'mutation') { setRun((r) => ({ ...r, mutations: [...r.mutations, card.id] })); return goTo('map'); }
     if (reward.kind === 'tactic' && handFull(run.cards, card.id)) {
       const cards = [...run.cards, card.id].map((id, slot) => ({ ...CARDS[id], kind: 'tactic', id: `${id}#${slot}`, slot })).filter((c) => !!c.lilac === !!CARDS[card.id].lilac);
@@ -360,6 +363,7 @@ export function App() {
       onUseCard=${(i) => setRun((r) => consumeCard(r, i))} resume=${resume} onShop=${openShop('game')}
       onSuspend=${(match) => setRun((r) => ({ ...r, suspended: { node: node.id, seats, match } }))}
       onWin=${onWin} onRestart=${() => { setResume(null); setSeats((s) => s.slice(0, 2)); setRun((r) => resetLevel(r)); setGameKey((k) => k + 1); }} onHowTo=${() => setHowTo(true)} />`}
+    ${!daily && (screen === 'menu' || screen === 'map') && settings.share == null && askBalance() && html`<${ShareOverlay} onAnswer=${(yes) => { answerBalance(yes); setSettings((s) => ({ ...s, share: yes })); }} />`}
     ${ask && html`<${ResumeOverlay} onClose=${() => setAsk(null)}
       onContinue=${() => { const s = run.suspended; setAsk(null); setRun((r) => ({ ...r, suspended: undefined })); startGame(s.seats, ask, s.match); }}
       onRestart=${() => { const s = run.suspended; setAsk(null); setRun((r) => resetLevel(r)); startGame(s.seats, ask); }} />`}
@@ -369,7 +373,7 @@ export function App() {
     ${screen === 'minis' && html`<${MinisScreen} unlocked=${loadUnlocked()} onBack=${() => goTo('menu')} onPlay=${(id) => { setFreeMini(id); setFreeKey((k) => k + 1); goTo('free-mini'); }} />`}
     ${screen === 'free-mini' && FreeMini && html`<${FreeMini} key=${freeKey} sub=${t('mini.free', 'Partida libre')} onBack=${() => goTo('minis')}
       endLabel=${t('mini.again', 'Otra partida')}
-      onEnd=${(won) => { if (won) award('free_mini'); setFreeKey((k) => k + 1); }}
+      onEnd=${(won) => { logBalance('mini', { mod: freeMini, won: !!won, run: false, diff: settings.miniDiff?.[freeMini] || 'normal' }); if (won) award('free_mini'); setFreeKey((k) => k + 1); }}
       settings=${settings} setSettings=${setSettings} onRestart=${() => setFreeKey((k) => k + 1)} />`}
     ${screen === 'zen' && html`<${ZenScreen} onBack=${() => goTo('menu')} onShop=${openShop('zen')} onGarden=${goTo} />`}
     ${screen === 'water' && html`<${WaterScreen} onBack=${() => goTo('menu')} onGarden=${goTo} onRace=${(m) => { setRaceMode(m); goTo('boatrace'); }} onShop=${openShop('water')} shake=${settings.shake} />`}

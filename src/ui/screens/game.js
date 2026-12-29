@@ -30,6 +30,7 @@ import { PICKUP_ART } from '../zen-art.js';
 import { isShopCard, addCoins, loadShop } from '../../game/shop.js';
 import { flyCoins, popSeed } from '../coins.js';
 import { addZenSeeds, pickSeed, butterflyGift, ZEN_NAMES, loadZen, saveZen, koiHungry, feedKoi, zenSkyMatch } from '../../game/zen.js';
+import { trackMatch } from '../../game/balance-log.js';
 import { t, tp } from '../../i18n/index.js';
 
 const SIDE_NAME = { light: t('side.lightLower', 'marfil'), dark: t('side.darkLower', 'carmesí'), wild: t('side.wildLower', 'jade') };
@@ -96,6 +97,7 @@ export function GameScreen({ node, run, seats, settings, setSettings, onExit, on
     const rival = scenario?.rival || rivalForFloor(node.floor, run.map.floors, { up: node.isMiniBoss ? 1 : 0, difficulty: run.tutorial ? 'facil' : settings.difficulty });
     const match = new Match({ board, pieces, players: seats, modifier: node.modifier, mutations: run.mutations, bonuses: run.bonuses, rival, objective: scenario?.objective, bonus: scenario?.bonus, tick: scenario?.tick });
     saved?.apply(match);
+    d.track = !scenario && !node.versus ? trackMatch({ node, run, match, settings, resumed: !!saved }) : null;
     // Foto del bando humano al repartir: decide los logros de fin de partida.
     const human = seats.find((s) => s.kind === 'human')?.color || 'light';
     d.feats = { human, mine: new Set(pieces.filter((p) => p.color === human)), cards: 0, hadCards: d.hand.length > 0 };
@@ -210,6 +212,7 @@ export function GameScreen({ node, run, seats, settings, setSettings, onExit, on
       await flyCard(i, res);
       playSfx('card');
       d.feats.cards++;
+      d.track?.card(id);
       if (card.lilac) award('lilac');
       if (card.id === 'ascend' && res.piece.type !== 'queen') award('crown_minor');
       // Organizar se juega sola al empezar: no cuenta para la baraja.
@@ -313,6 +316,7 @@ export function GameScreen({ node, run, seats, settings, setSettings, onExit, on
     const finish = async () => {
       zenSkyMatch();
       const r = match.over;
+      d.track?.end(r.tie ? 'tie' : r.victory ? 'win' : 'loss');
       if (onRound) r.note = onRound(r);
       // Jingle de fin: el del piso, o el de la run en el piso final (ganarlo la cierra; perderlo la pierde).
       if (!scenario && !r.tie && !playJingle((node.isBoss ? 'run-' : '') + (r.victory ? 'win' : 'lose'))) playSfx(r.victory ? 'win' : 'lose');
@@ -343,7 +347,7 @@ export function GameScreen({ node, run, seats, settings, setSettings, onExit, on
       const human = match.player.kind === 'human';
       const res = match.move(piece, to);
       if (!res) return false;
-      if (human) d.moments.dropWaiting();
+      if (human) { d.moments.dropWaiting(); d.track?.moved(); }
       // Minis cronometrados: el reloj se para al soltar la jugada, no cuando acaba su animación.
       if (human && scenario?.turnTime) setHud((h) => h && { ...h, myTurn: false });
       d.busy = true;
@@ -510,6 +514,7 @@ export function GameScreen({ node, run, seats, settings, setSettings, onExit, on
     const startTurn = (newTurn = true) => {
       refresh();
       const p = match.player;
+      if (p.kind === 'human' && newTurn) d.track?.turn();
       if (!match.canMove()) {
         addLog(t('log.cantMove', '{name} no puede moverse', { name: p.name }));
         return pass();
@@ -647,6 +652,7 @@ export function GameScreen({ node, run, seats, settings, setSettings, onExit, on
       // La carta se juega sola al empezar y sale de la mano: 2, 4, 6 u 8 intercambios según el tablero (8×8 a 11×11+).
       const total = 2 * Math.max(1, Math.min(4, Math.min(board.rows, board.cols) - 7));
       d.feats.cards++;
+      d.track?.card('organize');
       d.onUseCard(d.hand.indexOf('organize'), match.player.color);
       award('organize');
       d.placing = { total, left: total };
@@ -721,6 +727,7 @@ export function GameScreen({ node, run, seats, settings, setSettings, onExit, on
     d.leave = async (kind, then) => {
       if (d.leaving) return;
       d.leaving = true; d.busy = true;
+      if (kind !== 'exit') d.track?.end(kind === 'resign' ? 'quit' : 'restart'); // ya terminada, no cuenta dos veces
       clearTimeout(d.timer);
       setPaused(false); setEnd(null);
       const human = seats.find((s) => s.kind === 'human')?.color || 'light';

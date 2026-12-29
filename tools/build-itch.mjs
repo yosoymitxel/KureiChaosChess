@@ -16,7 +16,7 @@ mkdirSync(out, { recursive: true });
 
 // El laboratorio y las plantillas de arte no van en el juego publicado. Los PNG de las mesas píxel
 // (más de mil) van incrustados en src/data/pixel-src.js: itch admite como mucho 1000 archivos.
-const skip = new Set(['src/lab.js', 'src/lab-catalog.js', 'assets/plantilla-pieza.svg', 'assets/pixel']);
+const skip = new Set(['src/lab.js', 'src/lab-catalog.js', 'src/balance.js', 'css/balance.css', 'assets/plantilla-pieza.svg', 'assets/pixel']);
 for (const dir of ['src', 'css', 'assets', 'vendor']) {
   cpSync(join(root, dir), join(out, dir), { recursive: true, filter: (p) => {
     const rel = p.slice(root.length).replace(/\\/g, '/').replace(/^\/+/, '');
