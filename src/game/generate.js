@@ -1,7 +1,8 @@
 // Procedural generation: run map, board shapes and starting armies.
 import { mulberry32, pickFrom } from '../core/rng.js';
-import { key, threatenedPieces, legalMoves, ctxOf, linkPortalPair, canHit, cellsOf } from './rules.js';
+import { key, threatenedPieces, legalMoves, ctxOf, linkPortalPair, canHit, cellsOf, walkable } from './rules.js';
 import { BOSSES } from '../data/bosses.js';
+import { LONG_RANGE } from '../data/pieces.js';
 import { applyMutations } from '../data/mutations.js';
 import { pickModifier, miniBossFloors, armyForFloor, ARMY_STEPS, isMiniModifier, RARE_TYPES, MINI_BOSSES, FINAL_BOSSES } from './difficulty.js';
 import { t, localize } from '../i18n/index.js';
@@ -283,17 +284,146 @@ function quickThreats(pieces, board) {
 // move 1) nor with a royal two moves from falling. Re-roll the deployment (new seed, same board)
 // until neither happens; a boss's wide reach can make that impossible, so keep the least bad try.
 export function placePieces(board, opts) {
-  let best = null, least = Infinity;
-  for (let k = 0; k < 30 && least > 0; k++) {
-    const pieces = placeOnce(board, { ...opts, seed: opts.seed + k * 101 });
-    const colors = [...new Set(pieces.map((p) => p.color))];
-    const exposed = colors.reduce((n, c) => n + threatenedPieces(pieces, c, board).size, 0) * 10 + quickThreats(pieces, board);
-    if (exposed < least) { best = pieces; least = exposed; }
+  // Con `limit` ya superado por las piezas colgadas no hace falta mirar el resto, que es lo lento.
+  const danger = (pieces, limit = Infinity) => {
+    const hanging = (threatenedPieces(pieces, 'light', board).size + threatenedPieces(pieces, 'dark', board).size) * 10;
+    return hanging >= limit ? hanging : hanging + quickThreats(pieces, board);
+  };
+  const tries = [];
+  for (let k = 0; k < 30 && tries[0]?.risk !== 0; k++) {
+    const o = { ...opts, seed: opts.seed + k * 101 };
+    tries.push({ o, risk: danger(placeOnce(board, o), tries[2]?.risk) });
+    tries.sort((a, b) => a.risk - b.risk);
   }
+  // El ajuste de movilidad es lo caro: solo se hace sobre los tres mejores sorteos.
+  let best = null, least = Infinity;
+  for (const { o } of tries.slice(0, 3)) {
+    const pieces = placeOnce(board, { ...o, tune: true }), risk = danger(pieces);
+    if (risk < least) { best = pieces; least = risk; }
+    if (least <= tries[0].risk) break;
+  }
+  openHoles(board, best);
   return best;
 }
 
-function placeOnce(board, { modifier, playerCount, isBoss, isMiniBoss, elite, seed, mutations, bonuses, floor, totalFloors }) {
+// Movilidad mínima al repartir (tools/mobility.mjs la mide y tools/mobility-selfcheck.mjs la vigila):
+// piezas de largo alcance por bando según el tablero, y qué parte del ejército puede jugar ya.
+// El ejército medía lo mismo en un 12×12 que en un 8×8: sobraba tablero y faltaba con qué cruzarlo.
+export const farQuota = (board) => Math.max(5, Math.min(9, Math.round((board.rows + board.cols) / 2) - 3));
+export const minMobile = (board) => (board.cols > 8 ? 0.7 : 0.6);
+export const MIN_MOVES = 20;
+
+// Lo que puede hacer marfil con ese reparto. `hits`: capturas en la jugada 1 (no debe haber).
+export function mobility(pieces, board, color = 'light') {
+  const ctx = ctxOf(pieces, board), mine = pieces.filter((p) => p.color === color);
+  const moves = mine.map((p) => legalMoves(p, pieces, board, ctx));
+  return { n: mine.length, can: moves.filter((m) => m.length).length, moves: moves.reduce((a, m) => a + m.length, 0), hits: moves.flat().filter((m) => m.hits.length).length, stuck: mine.filter((p, i) => !moves[i].length) };
+}
+const flows = (m, board) => m.can >= m.n * minMobile(board) && m.moves >= MIN_MOVES;
+
+// Los dos bandos nacen en espejo: cada cambio se hace en marfil y en su pieza gemela, y de a pares
+// (izquierda y derecha) cuando la pieza tiene compañera, para que la formación siga simétrica.
+function armyEditor(pieces, board) {
+  const { rows, cols } = board, camp = [];
+  for (let r = rows - 1; r >= rows - Math.max(2, board.protectRows); r--) for (let c = 0; c < cols; c++) camp.push([r, c]);
+  const at = (r, c) => pieces.find((p) => p.row === r && p.col === c);
+  const foe = (p) => at(rows - 1 - p.row, p.col);
+  const free = ([r, c]) => walkable(board, r, c) && !at(r, c);
+  const pair = (p) => { const q = at(p.row, cols - 1 - p.col); return q && q !== p && q.type === p.type && !q.royal ? [p, q] : [p]; };
+  const pairCells = ([r, c], n) => (n === 1 ? [[r, c]] : [[r, c], [r, cols - 1 - c]]);
+  const reach = (type, r, c, ignore = []) => legalMoves({ id: 'x', type, color: 'light', row: r, col: c, startRow: r }, pieces.filter((p) => !ignore.includes(p) && !(p.row === r && p.col === c)), board);
+  // Prueba un cambio; si deja algo a tiro o no mejora lo que pide `ok`, lo deshace.
+  const attempt = (change, ok) => {
+    const before = pieces.map((p) => ({ ...p })), list = [...pieces];
+    change();
+    const m = mobility(pieces, board);
+    if (!m.hits && ok(m) && !quickThreats(pieces, board)) return true;
+    pieces.splice(0, pieces.length, ...list);
+    list.forEach((p, i) => Object.assign(p, before[i]));
+    return false;
+  };
+  const move = (p, r, c) => { for (const [q, row] of [[foe(p), rows - 1 - r], [p, r]]) if (q) Object.assign(q, { row, col: c }, q.type === 'pawn' ? { startRow: row } : {}); };
+  const retypeBoth = (p, type) => { const q = foe(p); p.type = type; if (q) q.type = type; };
+  const add = (type, r, c) => pieces.push(makePiece(type, 'dark', rows - 1 - r, c), makePiece(type, 'light', r, c));
+  const drop = (p) => { for (const q of [foe(p), p]) if (q) pieces.splice(pieces.indexOf(q), 1); };
+  return { camp, free, pair, pairCells, reach, attempt, move, retypeBoth, add, drop };
+}
+
+// Piezas de largo alcance hasta el cupo del tablero: primero en los flancos vacíos, si el ejército
+// es corto; si no, asciende a consejeros, guardias y peones de atrás. Gana el sitio con más salida.
+function addRange(pieces, board) {
+  const quota = farQuota(board), ed = armyEditor(pieces, board);
+  const mine = () => pieces.filter((p) => p.color === 'light');
+  const TYPES = ['bishop', 'rook', 'cannon'];
+  for (let guard = 0; guard < 6; guard++) {
+    const army = mine(), far = army.filter((p) => LONG_RANGE.includes(p.type));
+    if (far.length >= quota) return;
+    const room = army.length < board.cols * 1.8, single = quota - far.length === 1, options = [];
+    const push = (cells, ignore, change) => {
+      for (const type of TYPES) {
+        const n = ed.reach(type, ...cells[0], ignore).length;
+        // Ni cinco torres ni cinco alfiles: pesa menos el tipo que ya abunda.
+        if (n > 1) options.push({ score: n - 3 * army.filter((p) => p.type === type).length, go: () => change(type) });
+      }
+    };
+    if (room) for (const cell of ed.camp) {
+      const cells = ed.pairCells(cell, 2);
+      if (cell[0] >= board.rows - 2 && cell[1] < (board.cols - 1) / 2 && cells.every(ed.free)) push(cells, [], (type) => cells.forEach(([r, c]) => ed.add(type, r, c)));
+    }
+    if (!options.length || !room) for (const p of army.filter((x) => ['advisor', 'guard', 'pawn'].includes(x.type) && x.row >= board.rows - 2)) {
+      const both = ed.pair(p);
+      push([[p.row, p.col]], both, (type) => (single ? [p] : both).forEach((q) => ed.retypeBoth(q, type)));
+    }
+    options.sort((a, b) => b.score - a.score);
+    if (!options.slice(0, 12).some((o) => ed.attempt(o.go, () => true))) return;
+  }
+}
+
+// Pieza que nace sin salida: se corre (con su pareja) a la casilla libre del campo propio donde más
+// juega; si no hay ninguna, el peón o consejero encerrado se retira.
+export function airArmy(pieces, board) {
+  const ed = armyEditor(pieces, board), stuckFirst = (p) => (LONG_RANGE.includes(p.type) ? 0 : p.type === 'pawn' ? 2 : 1);
+  for (let guard = 0; guard < 8; guard++) {
+    const now = mobility(pieces, board);
+    if (flows(now, board)) return;
+    const better = (m) => m.can / m.n > now.can / now.n && m.moves >= now.moves;
+    const stuck = now.stuck.filter((p) => !p.royal).sort((a, b) => stuckFirst(a) - stuckFirst(b));
+    const relocate = (p) => {
+      const both = ed.pair(p);
+      return ed.camp.map((cell) => ed.pairCells(cell, both.length)).filter((cells) => cells.every(ed.free) && new Set(cells.map(String)).size === cells.length)
+        .map((cells) => ({ cells, n: ed.reach(p.type, ...cells[0], both).length })).filter((o) => o.n > 0)
+        .sort((a, b) => b.n - a.n).slice(0, 4)
+        .some(({ cells }) => ed.attempt(() => both.forEach((q, i) => ed.move(q, ...cells[i])), better));
+    };
+    const retire = (p) => now.n > 12 && ['pawn', 'advisor'].includes(p.type) && ed.attempt(() => ed.pair(p).forEach(ed.drop), better);
+    if (!stuck.some(relocate) && !stuck.some(retire)) return;
+  }
+}
+
+// Huecos pegados al frente: si el reparto sigue sin poder moverse, se rellenan de a cuatro (en
+// espejo) los que más encierran, siempre que no abran una línea de tiro.
+function openHoles(board, pieces) {
+  const { rows, cols, holes } = board, hits = (m) => m.hits;
+  let now = mobility(pieces, board);
+  const quiet = quickThreats(pieces, board);
+  for (let guard = 0; guard < 4 && !flows(now, board) && holes.size; guard++) {
+    let best = null;
+    for (const k of [...holes]) {
+      const [r, c] = k.split(',').map(Number);
+      if (r < rows / 2 || c > (cols - 1) / 2) continue;
+      const group = [...new Set([key(r, c), key(rows - 1 - r, c), key(r, cols - 1 - c), key(rows - 1 - r, cols - 1 - c)])].filter((x) => holes.has(x));
+      group.forEach((x) => holes.delete(x));
+      const m = mobility(pieces, board);
+      if (hits(m) <= hits(now) && m.moves > (best?.m ?? now).moves && quickThreats(pieces, board) <= quiet) best = { group, m };
+      group.forEach((x) => holes.add(x));
+    }
+    if (!best) return;
+    best.group.forEach((x) => holes.delete(x));
+    now = best.m;
+  }
+}
+
+function placeOnce(board, { modifier, isBoss, isMiniBoss, elite, seed, mutations, bonuses, floor, totalFloors, tune }) {
   const rng = mulberry32(seed + 7);
   const guide = floor == null ? ARMY_STEPS[2] : armyForFloor(floor, totalFloors || 1);
   // La variedad nunca debe anular una mutación del jugador: fuera las doctrinas que le quitan su pieza.
@@ -360,11 +490,7 @@ function placeOnce(board, { modifier, playerCount, isBoss, isMiniBoss, elite, se
     if (!reachesFoe(p, p.type)) p.type = ['knight', 'bishop', 'guard', 'pawn'].find((t) => reachesFoe(p, t)) || p.type;
   }
 
-  if (playerCount === 3) {
-    const cr = Math.floor(rows / 2), cc = Math.floor(cols / 2);
-    for (const [r, c, t] of [[cr - 1, cc - 1, 'guard'], [cr - 1, cc, 'pawn'], [cr - 1, cc + 1, 'guard'], [cr, cc - 1, 'camel'], [cr, cc, 'king'], [cr, cc + 1, 'queen']])
-      if (valid(r, c)) pieces.push(makePiece(t, 'wild', r, c));
-  }
+  if (tune) { addRange(pieces, board); airArmy(pieces, board); }
 
   if (isBoss || isMiniBoss) {
     // El rey oscuro deja su sitio al jefe multi-casilla: menores custodian, mayores cierran.
@@ -405,6 +531,7 @@ function placeOnce(board, { modifier, playerCount, isBoss, isMiniBoss, elite, se
   }
 
   mechOf(modifier)?.setup?.(pieces, board, rng);
+  if (tune && mechOf(modifier)?.air) airArmy(pieces, board);
   if (elite) protectElites(pieces, eliteVariants(floor ?? 0, totalFloors || 1));
   applyMutations(pieces, mutations, 'light');
 

@@ -287,6 +287,7 @@ export const MECHANICS = {
 
   // Ejército al azar: las piezas de atrás cambian a tipos al azar, iguales para los dos bandos.
   randarmy: {
+    air: true, // vuelve a repartir la formación con los tipos nuevos (generate.js)
     setup(pieces, board, rng) {
       const POOL = ['rook', 'knight', 'bishop', 'queen', 'camel', 'cannon', 'guard', 'advisor', 'elephant'];
       for (const p of pieces.filter((x) => x.color === 'light' && !x.royal && x.type !== 'pawn')) {
@@ -322,7 +323,7 @@ export const MECHANICS = {
 
   // Fiesta: todo el ejército (menos el rey) de un solo tipo.
   pqueen: { setup: (pieces) => retype(pieces, () => true, 'queen') },
-  ppawn: { setup: (pieces) => retype(pieces, () => true, 'pawn', { canCrown: true }) },
+  ppawn: { air: true, setup: (pieces) => retype(pieces, () => true, 'pawn', { canCrown: true }) },
   horse: { setup: (pieces) => retype(pieces, () => true, 'knight') },
 };
 

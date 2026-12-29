@@ -32,7 +32,7 @@ function bestTarget(m, card) {
 function play(seed, cardId) {
   const modifier = MODS[seed % MODS.length];
   const board = generateBoard(seed, 1 + (seed % 3), 6, modifier);
-  const pieces = placePieces(board, { playerCount: 2, isBoss: false, seed, mutations: [], bonuses: {} });
+  const pieces = placePieces(board, { isBoss: false, seed, mutations: [], bonuses: {} });
   const players = [{ color: 'light', kind: 'bot', name: 'A' }, { color: 'dark', kind: 'bot', name: 'B' }];
   const m = new Match({ board, pieces, players, modifier, mutations: [] });
   const hand = cardId ? [cardId, cardId, cardId] : [];

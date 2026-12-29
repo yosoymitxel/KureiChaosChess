@@ -90,7 +90,7 @@ export function GameScreen({ node, run, seats, settings, setSettings, onExit, on
     // `resume`: la partida que se dejó a medias al salir al mapa o al menú (freezeMatch).
     const saved = !scenario && resume ? thawMatch(resume) : null;
     const board = saved?.board || scenario?.board || generateBoard(node.seed, node.floor, run.map.floors, node.modifier, node.board);
-    const pieces = saved?.pieces || scenario?.pieces || placePieces(board, { modifier: node.modifier, playerCount: seats.length, isBoss: node.isBoss, isMiniBoss: node.isMiniBoss, elite: node.modifier === 'elite', seed: node.seed, mutations: run.mutations, bonuses: run.bonuses, floor: node.floor, totalFloors: run.map.floors });
+    const pieces = saved?.pieces || scenario?.pieces || placePieces(board, { modifier: node.modifier, isBoss: node.isBoss, isMiniBoss: node.isMiniBoss, elite: node.modifier === 'elite', seed: node.seed, mutations: run.mutations, bonuses: run.bonuses, floor: node.floor, totalFloors: run.map.floors });
     // El rival lo manda el tramo de la torre (difficulty.js); el ajuste de dificultad corre la
     // escalera y el mini-jefe sube un peldaño.
     const rival = scenario?.rival || rivalForFloor(node.floor, run.map.floors, { up: node.isMiniBoss ? 1 : 0, difficulty: run.tutorial ? 'facil' : settings.difficulty });

@@ -12,7 +12,7 @@ for (const modifier of process.argv[3] ? process.argv[3].split(',') : Object.key
   for (let g = 0; g < GAMES; g++) {
     const seed = 500 + g * 31, floor = 3 + (g % 6);
     const board = generateBoard(seed, floor, 10, modifier);
-    const pieces = placePieces(board, { modifier, playerCount: 2, seed, mutations: [], bonuses: {}, floor, totalFloors: 10 });
+    const pieces = placePieces(board, { modifier, seed, mutations: [], bonuses: {}, floor, totalFloors: 10 });
     if (MECHANICS[modifier].size) assert.equal(board.rows, MECHANICS[modifier].size, `${modifier}: board size`);
     const players = [{ color: 'light', kind: 'bot', name: 'A' }, { color: 'dark', kind: 'bot', name: 'B' }];
     const m = new Match({ board, pieces, players, modifier, mutations: [] });

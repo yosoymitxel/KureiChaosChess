@@ -24,7 +24,7 @@ for (const a of RIVAL_STEPS) {
       const flip = g % 2 === 1;
       const seed = 9000 + g;
       const board = generateBoard(seed, 4, 10, 'none');
-      const pieces = placePieces(board, { playerCount: 2, seed, mutations: [], bonuses: {}, floor: 4, totalFloors: 10 });
+      const pieces = placePieces(board, { seed, mutations: [], bonuses: {}, floor: 4, totalFloors: 10 });
       const players = [
         { color: 'light', kind: 'bot', name: flip ? 'B' : 'A' },
         { color: 'dark', kind: 'bot', name: flip ? 'A' : 'B' },

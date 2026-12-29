@@ -21,6 +21,8 @@ export const PIECES = localize('pieces', {
 const EXTRA_PATTERNS = localize('patterns', { pawnBack: 'retroceso', rook2: 'torre corta', bishop2: 'alfil corto' });
 
 export const PIECE_TYPES = Object.keys(PIECES);
+// Las que cruzan el tablero de una jugada: cuántas lleva cada bando depende del tamaño (generate.js).
+export const LONG_RANGE = ['rook', 'bishop', 'queen', 'cannon'];
 // Piezas menores: las que la Plaga zombi levanta y el Contagio infecta (las mayores no caen en eso).
 export const MINOR_TYPES = ['pawn', 'knight', 'bishop', 'guard', 'advisor', 'elephant'];
 export const PIECE_NAMES = Object.fromEntries(PIECE_TYPES.map((t) => [t, PIECES[t].name]));

@@ -206,8 +206,9 @@ export function App() {
     startGame(seats, n);
   };
 
+  // Una partida guardada con el tercer bando de antes se termina como estaba; toda mesa nueva es de dos.
   const startGame = (s, n = node, saved = null) => {
-    setSeats(s);
+    setSeats(saved ? s : s.slice(0, 2));
     setResume(saved);
     if (!saved) setRun((r) => r && enterLevel(r, n));
     setGameKey((k) => k + 1);
@@ -337,7 +338,7 @@ export function App() {
     ${daily && html`<${DailyOverlay} onClose=${() => { setDaily(false); setDailyOn(dailyReady(loadDaily())); }} />`}
     ${screen === 'settings' && html`<${SettingsScreen} settings=${settings} setSettings=${setSettings} onBack=${() => goTo('menu')} />`}
     ${screen === 'map' && run && html`<${MapScreen} key=${run.lastNode || 'start'} run=${run} onBack=${() => goTo('menu')} onSelect=${enterNode} onShop=${openShop('map')} />`}
-    ${screen === 'setup' && node && html`<${SetupScreen} node=${node} run=${run} settings=${settings} setSettings=${setSettings} defaultCount=${seats?.length} onHowTo=${() => setHowTo(true)} onBack=${() => goTo(run && Object.keys(run.completed).length ? 'map' : 'menu')} onStart=${startGame}
+    ${screen === 'setup' && node && html`<${SetupScreen} node=${node} run=${run} settings=${settings} setSettings=${setSettings} onHowTo=${() => setHowTo(true)} onBack=${() => goTo(run && Object.keys(run.completed).length ? 'map' : 'menu')} onStart=${startGame}
       onPrefs=${run && !run.tutorial && !Object.keys(run.completed).length ?(prefs) => { const r = withPrefs(run, prefs); setRun(r); setNode(r.map.nodes[0]); } : null} />`}
     ${screen === 'versus-setup' && versus && html`<${SetupScreen} versus node=${versus.node} run=${versus.run} settings=${settings} setSettings=${setSettings} onBack=${() => goTo('menu')}
       versusCfg=${versus.cfg} onVersusCfg=${setVersusCfg}
@@ -358,7 +359,7 @@ export function App() {
       onExit=${() => goTo('map')} onMenu=${() => goTo('menu')} onAbandon=${() => { setRun(null); goTo('menu'); }}
       onUseCard=${(i) => setRun((r) => consumeCard(r, i))} resume=${resume} onShop=${openShop('game')}
       onSuspend=${(match) => setRun((r) => ({ ...r, suspended: { node: node.id, seats, match } }))}
-      onWin=${onWin} onRestart=${() => { setResume(null); setRun((r) => resetLevel(r)); setGameKey((k) => k + 1); }} onHowTo=${() => setHowTo(true)} />`}
+      onWin=${onWin} onRestart=${() => { setResume(null); setSeats((s) => s.slice(0, 2)); setRun((r) => resetLevel(r)); setGameKey((k) => k + 1); }} onHowTo=${() => setHowTo(true)} />`}
     ${ask && html`<${ResumeOverlay} onClose=${() => setAsk(null)}
       onContinue=${() => { const s = run.suspended; setAsk(null); setRun((r) => ({ ...r, suspended: undefined })); startGame(s.seats, ask, s.match); }}
       onRestart=${() => { const s = run.suspended; setAsk(null); setRun((r) => resetLevel(r)); startGame(s.seats, ask); }} />`}

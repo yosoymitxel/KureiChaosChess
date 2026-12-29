@@ -10,13 +10,12 @@ const games = +(process.argv[2] || 60);
 const MODS = ['chaos', 'rush', 'promote', 'fog', 'ice', 'portal', 'elite'];
 const stats = { win: 0, loss: 0, tie: 0, bossHits: 0, bossCrushes: 0, checks: 0, learned: 0, slides: 0, portals: 0, protectedFalls: 0 };
 for (let g = 0; g < games; g++) {
-  const seed = 1000 + g, isBoss = g % 3 === 0, three = g % 7 === 0;
+  const seed = 1000 + g, isBoss = g % 3 === 0;
   const modifier = isBoss ? 'boss' : MODS[g % MODS.length];
   const board = generateBoard(seed, isBoss ? 9 : 3, 10, modifier);
-  const pieces = placePieces(board, { playerCount: three ? 3 : 2, isBoss: false, elite: modifier === 'elite', seed, mutations: ['fury', 'knightBishop'], bonuses: {}, floor: g % 12, totalFloors: 12 });
+  const pieces = placePieces(board, { isBoss: false, elite: modifier === 'elite', seed, mutations: ['fury', 'knightBishop'], bonuses: {}, floor: g % 12, totalFloors: 12 });
   if (isBoss) placeBoss(pieces, board, BOSS_IDS[g % BOSS_IDS.length]);
   const players = [{ color: 'light', kind: 'bot', name: 'A' }, { color: 'dark', kind: 'bot', name: 'B' }];
-  if (three) players.push({ color: 'wild', kind: 'bot', name: 'C' });
   const m = new Match({ board, pieces, players, modifier, mutations: ['fury'] });
   for (let n = 0; !m.over; n++) {
     if (n > 5000) throw new Error(`game ${g} never ended`);

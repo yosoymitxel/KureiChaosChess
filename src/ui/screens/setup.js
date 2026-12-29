@@ -17,7 +17,6 @@ import { t, LANG, LANGS } from '../../i18n/index.js';
 const SIDES = [
   { color: 'light', label: t('side.light', 'Marfil') },
   { color: 'dark', label: t('side.dark', 'Carmesí') },
-  { color: 'wild', label: t('side.wild', 'Jade') },
 ];
 
 // Selector de mecánicas común (run y partida local): las vistosas en grande y el resto en «Ver todo».
@@ -89,19 +88,17 @@ function VersusCard({ cfg, onCfg }) {
   </section>`;
 }
 
-// Bandos fijos: en la run tú contra el bot (o contra dos); en la partida local (`versus`, aparte
-// de la run) dos personas, con un bot opcional de tercero.
-export function SetupScreen({ node, defaultCount, onBack, onStart, run, settings, setSettings, onPrefs, onHowTo, versus, versusCfg, onVersusCfg }) {
+// Bandos fijos, siempre dos: en la run tú contra el bot; en la partida local (`versus`, aparte de la run) dos personas.
+export function SetupScreen({ node, onBack, onStart, run, settings, setSettings, onPrefs, onHowTo, versus, versusCfg, onVersusCfg }) {
   const ref = useRef(null);
   useEnter(ref);
-  const [count, setCount] = useState(defaultCount || 2);
-  const kinds = versus ? ['human', 'human', 'bot'] : ['human', 'bot', 'bot'];
+  const kinds = versus ? ['human', 'human'] : ['human', 'bot'];
   const mod = versusCfg?.mod === 'random' ? { name: t('versus.randomMod', 'Mecánica al azar'), icon: 'refresh', desc: t('versus.randomModDesc', 'Sale una distinta en cada ronda.') } : nodeModifier(node);
   // El peldaño del rival lo fija el tramo de la torre, el ajuste de dificultad lo corre entero
   // y el piso de un mini-jefe sube uno.
   const rival = rivalForFloor(node.floor, run?.map?.floors ?? 1, { up: node.isMiniBoss ? 1 : 0, difficulty: run?.tutorial ? 'facil' : settings?.difficulty });
   const hockey = !!MODIFIERS[versusCfg?.game]?.duo; // minijuego a dos: sin mesa de ajedrez
-  const seats = SIDES.slice(0, hockey ? 2 : count).map((s, i) => ({ color: s.color, kind: kinds[i], name: kinds[i] === 'bot' ? t('seat.bot', 'Bot {side}', { side: s.label }) : versus ? t('seat.player', 'Jugador {n}', { n: i + 1 }) : t('seat.you', 'Tú') }));
+  const seats = SIDES.map((s, i) => ({ color: s.color, kind: kinds[i], name: kinds[i] === 'bot' ? t('seat.bot', 'Bot {side}', { side: s.label }) : versus ? t('seat.player', 'Jugador {n}', { n: i + 1 }) : t('seat.you', 'Tú') }));
   return html`<div class="screen setup" ref=${ref}>
     <${Topbar} title=${t('setup.title', 'Prepara la mesa')} sub=${versus ? t('menu.versus', 'Partida local') : t('setup.floor', 'Piso {n}', { n: node.floor + 1 })} onBack=${onBack} />
     <div class="setup-body">
@@ -115,7 +112,7 @@ export function SetupScreen({ node, defaultCount, onBack, onStart, run, settings
         ${node.modifier === 'elite' && html`<ul class="elite-list">
           ${eliteVariants(node.floor, run?.map?.floors ?? 1).map((v) => html`<li><span class="elite-ico"><${Icon} name=${v.icon} size=${15} /></span><div><strong>${v.name}</strong><span>${v.desc}</span></div></li>`)}
         </ul>`}
-        ${(!versus || count === 3) && html`<div class="rival-line"><${Icon} name="bot" size=${17} /><div><strong>${t('setup.rival', 'Rival:')} ${rival.name}</strong><small>${rival.desc}</small></div></div>`}
+        ${!versus && html`<div class="rival-line"><${Icon} name="bot" size=${17} /><div><strong>${t('setup.rival', 'Rival:')} ${rival.name}</strong><small>${rival.desc}</small></div></div>`}
         ${node.isBoss && !run?.mutations?.length ? html`<p class="setup-warn"><${Icon} name="boss" size=${15} />${t('setup.bossWarn', 'Sin mutaciones, solo una de cada cuatro veces se derriba al coloso. Esta mesa pide tus mejores cartas.')}</p>` : ''}
       </section>`}
       ${versusCfg && html`<${VersusCard} cfg=${versusCfg} onCfg=${onVersusCfg} />`}
@@ -129,9 +126,6 @@ export function SetupScreen({ node, defaultCount, onBack, onStart, run, settings
       </section>` : ''}
       <section class="panel setup-card" data-enter>
         <h2>${t('setup.players', 'Jugadores')}</h2>
-        ${!hockey && html`<div class="segmented" role="group" aria-label=${t('setup.sides', 'Número de bandos')}>
-          ${[2, 3].map((n) => html`<button class=${count === n ? 'on' : ''} aria-pressed=${count === n} onClick=${() => setCount(n)}>${n === 3 ? t('setup.extraBot', '+ Bot extra') : versus ? t('setup.oneVsOne', '1 contra 1') : t('setup.youVsBot', 'Tú contra el bot')}</button>`)}
-        </div>`}
         ${seats.map((s, i) => html`<div class="seat-row">
           <span class=${'token side-' + s.color}></span>
           <div class="grow"><strong>${s.name}</strong><small>${SIDES[i].label}</small></div>
