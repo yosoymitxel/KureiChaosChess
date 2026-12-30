@@ -15,7 +15,9 @@ function browser() {
   const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
   return prefs.map((l) => String(l).slice(0, 2).toLowerCase()).find((l) => LANGS[l]) ?? 'en';
 }
-export const LANG = LANGS[saved()] ? saved() : browser();
+// Una página en un solo idioma (balance.html) lo fija en <html data-lang>.
+const fixed = globalThis.document?.documentElement?.dataset?.lang;
+export const LANG = LANGS[fixed] ? fixed : LANGS[saved()] ? saved() : browser();
 const dict = LANG === 'es' ? {} : (await import(`./${LANG}.js`)).default;
 if (typeof document !== 'undefined') document.documentElement.lang = LANG;
 

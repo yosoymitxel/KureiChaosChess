@@ -975,16 +975,17 @@ src/game/zen.js:382 +pickSeed
 src/game/zen.js:390 +koiHungry
 src/game/zen.js:391 +feedKoi
 ## src/i18n/en.js (1398L)
-## src/i18n/index.js (46L)
+## src/i18n/index.js (48L)
 src/i18n/index.js:5 +LANGS
 src/i18n/index.js:7 saved
 src/i18n/index.js:13 browser
-src/i18n/index.js:18 +LANG
-src/i18n/index.js:19 dict
-src/i18n/index.js:23 +t
-src/i18n/index.js:29 plural
-src/i18n/index.js:30 +tp
-src/i18n/index.js:36 +localize
+src/i18n/index.js:19 fixed
+src/i18n/index.js:20 +LANG
+src/i18n/index.js:21 dict
+src/i18n/index.js:25 +t
+src/i18n/index.js:31 plural
+src/i18n/index.js:32 +tp
+src/i18n/index.js:38 +localize
 ## src/lab-catalog.js (92L)
 src/lab-catalog.js:2 FALLBACK_THEMES
 src/lab-catalog.js:10 THEMES

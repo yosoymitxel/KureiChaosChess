@@ -1,4 +1,4 @@
--- Datos de balance del juego (src/game/stats.js): resúmenes anónimos de partidas, minijuegos y premios.
+-- Datos de balance del juego (src/game/balance-log.js): resúmenes anónimos de partidas, minijuegos y premios.
 -- Sin usuario, aparato, IP ni hora: solo el día. Nadie lee ni escribe la tabla por la API; se entra con
 -- log_balance (cualquiera, con datos validados) y se lee con balance_report (solo quien esté en balance_viewers).
 create table public.balance_events (
