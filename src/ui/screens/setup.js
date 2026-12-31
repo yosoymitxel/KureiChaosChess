@@ -9,7 +9,7 @@ import { THEMES, vfxOn } from '../../data/themes.js';
 import { MUTATIONS, countMutations } from '../../data/mutations.js';
 import { canFullscreen, setFullscreen } from '../fullscreen.js';
 import { exportSave, importSave, MAX_BACKUP_CODE_CHARS, decodeSave, localSaveData, summarizeSave, sameProgress } from '../../game/backup.js';
-import { cloudUser, signIn, signUp, signOut, cloudUpload, cloudPeek, cloudMarkSynced, cloudStopped, cloudIsOurs } from '../../game/cloud.js';
+import { cloudUser, signIn, signUp, signOut, cloudUpload, cloudPeek, cloudMarkSynced, cloudStopped, cloudIsOurs, askRecovery, resendConfirm, recoveryEmail, cancelRecovery, setNewPassword, cloudLinkError, clearLinkError } from '../../game/cloud.js';
 import { themeOwned } from '../../game/shop.js';
 import { eliteVariants, lessonText } from '../../game/generate.js';
 import { t, LANG, LANGS } from '../../i18n/index.js';
@@ -326,21 +326,49 @@ function Slots() {
   </section>`;
 }
 
+// Contraseña con ojito para verla. El botón no le quita el foco al campo (en el celular no baja el teclado).
+function PassField({ value, onValue, auto, label }) {
+  const [show, setShow] = useState(false);
+  const act = show ? t('cloud.hidePass', 'Ocultar contraseña') : t('cloud.showPass', 'Mostrar contraseña');
+  return html`<div class="pass-field">
+    <input class="cloud-field" type=${show ? 'text' : 'password'} autocomplete=${auto} autocapitalize="none" spellcheck=${false} required minlength="8" aria-label=${label} placeholder=${label} value=${value} onInput=${(e) => onValue(e.currentTarget.value)} />
+    <button class="pass-eye" type="button" aria-label=${act} title=${act} onMouseDown=${(e) => e.preventDefault()} onClick=${() => setShow(!show)}><${Icon} name=${show ? 'eyeOff' : 'eye'} size=${20} /></button>
+  </div>`;
+}
+
 // Partida en la nube: entrar con correo, subir y bajar la misma copia KCC (src/game/cloud.js).
 function Cloud() {
   const [user, setUser] = useState(cloudUser);
   const [email, setEmail] = useState(''), [pass, setPass] = useState('');
-  const [when, setWhen] = useState(undefined), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
+  const badLink = t('cloud.badLink', 'Ese enlace venció o ya se usó. Pide otro.');
+  const [when, setWhen] = useState(undefined), [busy, setBusy] = useState(false), [msg, setMsg] = useState(cloudLinkError() ? badLink : '');
+  // 'in' = entrar · 'forgot' = pedir el enlace · 'new' = elegir la contraseña nueva (se abrió el enlace).
+  const [view, setView] = useState(recoveryEmail() ? 'new' : cloudLinkError() ? 'forgot' : 'in');
+  const [unconfirmed, setUnconfirmed] = useState(false);
+  // Al volver de un enlace del correo, a la vista (en PC el Perfil queda debajo de las mesas).
+  const card = useRef(null);
+  useEffect(() => { clearLinkError(); if (view !== 'in') card.current.scrollIntoView({ block: 'center' }); }, []);
+  const go = (v) => { setView(v); setPass(''); setMsg(''); setUnconfirmed(false); };
   const date = (iso) => new Date(iso).toLocaleString(LANG);
   const fail = (e) => {
     if (e?.message === 'auth') setUser(null);
+    if (e?.code === 'otp_expired') go('forgot');
+    setUnconfirmed(e?.code === 'email_not_confirmed');
     setMsg(e?.message === 'auth' ? t('cloud.expired', 'La sesión caducó: vuelve a entrar.')
-    : e?.code === 'invalid_credentials' ? t('cloud.badLogin', 'Correo o contraseña incorrectos (o falta confirmar el correo).')
+    : e?.code === 'otp_expired' ? badLink
+    : e?.code === 'invalid_credentials' ? t('cloud.badLogin', 'El correo o la contraseña no coinciden.')
+    : e?.code === 'email_not_confirmed' ? t('cloud.unconfirmed', 'Falta confirmar tu correo: abre el enlace que te mandamos al crear la cuenta.')
+    : e?.code === 'email_address_invalid' ? t('cloud.badEmail', 'Escribe un correo válido.')
+    : e?.code === 'same_password' ? t('cloud.samePass', 'Esa ya es tu contraseña: elige otra o vuelve y entra con ella.')
     : e?.code === 'user_already_exists' ? t('cloud.exists', 'Ese correo ya tiene cuenta: entra con él.')
     : e?.code === 'weak_password' ? t('cloud.weak', 'La contraseña es débil: usa al menos 8 caracteres.')
+    : e?.code === 'email_address_not_authorized' ? t('cloud.mailFail', 'No se pudo mandar el correo. Prueba más tarde.')
+    : e?.code === 'over_email_send_rate_limit' ? t('cloud.mailLimit', 'Ya se pidieron varios correos. Mira el último que llegó o prueba de nuevo en una hora.')
+    : e?.status === 429 ? t('cloud.tooMany', 'Demasiados intentos seguidos. Espera unos minutos.')
+    : e?.status ? t('cloud.server', 'La nube tuvo un error ({n}). Prueba más tarde.', { n: e.status })
     : t('cloud.offline', 'No hay conexión con la nube. Prueba más tarde.'));
   };
-  const run = (fn) => async () => { setBusy(true); setMsg(''); try { await fn(); } catch (e) { fail(e); } setBusy(false); };
+  const run = (fn, quiet) => async () => { setBusy(true); if (!quiet) { setMsg(''); setUnconfirmed(false); } try { await fn(); } catch (e) { fail(e); } setBusy(false); };
   // Si el progreso de este aparato y el de la nube no coinciden, se pregunta cuál se queda (nada se pisa solo).
   const [clash, setClash] = useState(null);
   const check = async () => {
@@ -356,15 +384,25 @@ function Cloud() {
     if (remote && !differ) cloudMarkSynced(peek.at, peek.code);
     return differ ? true : peek ? 'same' : false;
   };
-  useEffect(() => { if (user) run(check)(); }, [user]);
+  useEffect(() => { if (user && view !== 'new') run(check, true)(); }, [user, view]);
 
+  const emailOk = () => /^\S+@\S+\.\S+$/.test(email.trim()) || setMsg(t('cloud.badEmail', 'Escribe un correo válido.'));
+  const passOk = () => pass.length >= 8 || setMsg(t('cloud.short', 'La contraseña necesita al menos 8 caracteres.'));
   const enter = (mode) => run(async () => {
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setMsg(t('cloud.badEmail', 'Escribe un correo válido.'));
-    if (pass.length < 8) return setMsg(t('cloud.short', 'La contraseña necesita al menos 8 caracteres.'));
-    let r;
-    try { r = await (mode === 'up' ? signUp : signIn)(email.trim(), pass); } catch (e) { if (e?.status === 400) return setMsg(t('cloud.badLogin', 'Correo o contraseña incorrectos (o falta confirmar el correo).')); throw e; }
-    if (r === 'confirm') return setMsg(t('cloud.confirm', 'Cuenta creada: confirma el enlace que te llegó al correo y luego entra.'));
+    if (!emailOk() || !passOk()) return;
+    const r = await (mode === 'up' ? signUp : signIn)(email.trim(), pass);
+    if (r === 'confirm') return setMsg(t('cloud.confirm', 'Te mandamos un enlace para confirmar el correo: ábrelo y luego entra. Si ya tenías cuenta con ese correo, entra o usa «Olvidé mi contraseña».'));
     setPass(''); setUser(cloudUser());
+  });
+  // El mismo texto exista o no la cuenta.
+  const mail = (send, text) => run(async () => { if (!emailOk()) return; await send(email.trim()); setMsg(text); });
+  const forgot = mail(askRecovery, t('cloud.sent', 'Si ese correo tiene cuenta, te llega un enlace en unos minutos (mira también en spam). Ábrelo, elige la contraseña nueva y entra con ella en todos tus aparatos.'));
+  const resend = mail(resendConfirm, t('cloud.resent', 'Te mandamos otro enlace: ábrelo y luego entra.'));
+  const change = run(async () => {
+    if (!passOk()) return;
+    const r = await setNewPassword(pass);
+    go('in'); setUser(cloudUser());
+    setMsg(r === 'kept' ? t('cloud.changedKept', 'Contraseña cambiada. Aquí sigues con la cuenta que ya estaba abierta.') : t('cloud.changed', 'Contraseña cambiada: ya entraste.'));
   });
   const keepHere = run(async () => { setWhen(await cloudUpload()); setClash(null); setMsg(t('cloud.uploaded', 'Partida guardada en la nube.')); });
   // Se aplica la copia que se mostró, no una que haya podido subir otro aparato mientras tanto.
@@ -382,25 +420,44 @@ function Cloud() {
   });
 
   // Perfil: arriba del todo en Ajustes; la copia local (código y archivo) queda al final, aparte.
-  return html`<section class="panel setup-card set-profile cloud" data-enter>
+  return html`<section class="panel setup-card set-profile cloud" data-enter ref=${card}>
     <h2>${t('cloud.profile', 'Perfil')}</h2>
-    ${user ? html`
+    ${view === 'new' ? html`
+      <p class="shop-note">${t('cloud.newHint', 'Elige la contraseña nueva de esta cuenta.')}</p>
+      <form class="cloud-form" novalidate onSubmit=${(e) => { e.preventDefault(); change(); }}>
+        <input class="cloud-field" type="email" autocomplete="username" readonly aria-label=${t('cloud.email', 'Correo')} value=${recoveryEmail()} />
+        <${PassField} auto="new-password" label=${t('cloud.newPass', 'Contraseña nueva')} value=${pass} onValue=${setPass} />
+        <div class="menu-row set-actions two">
+          <button class="btn sm primary" type="submit" disabled=${busy}>${t('cloud.savePass', 'Guardar contraseña')}</button>
+          <button class="btn sm" type="button" disabled=${busy} onClick=${() => { cancelRecovery(); go('in'); }}>${t('cloud.cancel', 'Cancelar')}</button>
+        </div>
+      </form>` : user ? html`
       <p class="shop-note">${t('cloud.as', 'Conectado como {email}.', { email: user })} ${cloudStopped === 'clash' ? t('cloud.stoppedClash', 'El guardado automático está parado: otro aparato subió otra partida. Elige cuál se queda.') : cloudStopped === 'auth' ? t('cloud.stoppedAuth', 'El guardado automático está parado: vuelve a entrar.') : t('cloud.auto', 'Se guarda sola al avanzar.')} ${when ? t('cloud.when', 'Última copia: {date}.', { date: date(when) }) : when === null ? t('cloud.none', 'Aún no has subido ninguna.') : ''}</p>
       <div class="menu-row set-actions">
         <button class="btn sm primary" disabled=${busy} onClick=${up}><${Icon} name="scroll" size=${16} />${t('cloud.upload', 'Guardar en la nube')}</button>
         <button class="btn sm" disabled=${busy || !when} onClick=${down}><${Icon} name="bag" size=${16} />${t('cloud.download', 'Traer de la nube')}</button>
         <button class="btn sm" disabled=${busy} onClick=${() => { signOut(); setUser(null); setWhen(undefined); }}>${t('cloud.out', 'Salir')}</button>
-      </div>` : html`
+      </div>` : view === 'forgot' ? html`
+      <p class="shop-note">${t('cloud.forgotHint', 'Te mandamos un enlace al correo para elegir una contraseña nueva.')}</p>
+      <form class="cloud-form" novalidate onSubmit=${(e) => { e.preventDefault(); forgot(); }}>
+        <input class="cloud-field" type="email" autocomplete="email" required aria-label=${t('cloud.email', 'Correo')} placeholder=${t('cloud.email', 'Correo')} value=${email} onInput=${(e) => setEmail(e.currentTarget.value)} />
+        <div class="menu-row set-actions two">
+          <button class="btn sm primary" type="submit" disabled=${busy}>${t('cloud.sendLink', 'Mandar enlace')}</button>
+          <button class="btn sm" type="button" disabled=${busy} onClick=${() => go('in')}>${t('cloud.back', 'Volver a entrar')}</button>
+        </div>
+      </form>` : html`
       <p class="shop-note">${t('cloud.hint', 'Con una cuenta, tu progreso pasa de un dispositivo a otro.')}</p>
       <form class="cloud-form" novalidate onSubmit=${(e) => { e.preventDefault(); enter('in')(); }}>
-        <input class="cloud-field" type="email" autocomplete="email" required placeholder=${t('cloud.email', 'Correo')} value=${email} onInput=${(e) => setEmail(e.currentTarget.value)} />
-        <input class="cloud-field" type="password" autocomplete="current-password" required minlength="8" placeholder=${t('cloud.pass', 'Contraseña')} value=${pass} onInput=${(e) => setPass(e.currentTarget.value)} />
+        <input class="cloud-field" type="email" autocomplete="email" required aria-label=${t('cloud.email', 'Correo')} placeholder=${t('cloud.email', 'Correo')} value=${email} onInput=${(e) => setEmail(e.currentTarget.value)} />
+        <${PassField} auto="current-password" label=${t('cloud.pass', 'Contraseña')} value=${pass} onValue=${setPass} />
         <div class="menu-row set-actions">
           <button class="btn sm primary" type="submit" disabled=${busy}>${t('cloud.in', 'Entrar')}</button>
           <button class="btn sm" type="button" disabled=${busy} onClick=${enter('up')}>${t('cloud.signup', 'Crear cuenta')}</button>
+          <button class="btn sm" type="button" disabled=${busy} onClick=${() => go('forgot')}>${t('cloud.forgot', 'Olvidé mi contraseña')}</button>
         </div>
       </form>`}
     ${clash && html`<${ProgressChoice} here=${clash.here} there=${clash.there} thereTitle=${t('cloud.there', 'La nube · {date}', { date: date(clash.at) })} onKeepHere=${keepHere} onKeepThere=${keepThere} />`}
     ${msg && html`<p class="shop-note" aria-live="polite">${msg}</p>`}
+    ${unconfirmed && html`<button class="btn sm" type="button" disabled=${busy} onClick=${resend}>${t('cloud.resend', 'Mandar el enlace otra vez')}</button>`}
   </section>`;
 }

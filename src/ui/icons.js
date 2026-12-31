@@ -18,9 +18,13 @@ const bar = (pts, w) => pts.slice(1).map(([bx, by], i) => {
 // Gira un punto sobre el centro (12,12): sirve para dibujos de simetría radial exacta (hielo).
 const rot = ([x, y], a) => { const c = Math.cos((a * Math.PI) / 180), s = Math.sin((a * Math.PI) / 180); return [12 + (x - 12) * c - (y - 12) * s, 12 + (x - 12) * s + (y - 12) * c]; };
 
+const EYE = 'M1.4 12C3.8 7.2 7.6 4.6 12 4.6S20.2 7.2 22.6 12C20.2 16.8 16.4 19.4 12 19.4S3.8 16.8 1.4 12z';
 const P = {
   pause: html`<rect x="5" y="2.5" width="5" height="19" rx="1.6" /><rect x="14" y="2.5" width="5" height="19" rx="1.6" />`,
   back: html`<path d=${bar([[11.2, 4.6], [4.2, 12], [11.2, 19.4]], 4.2) + bar([[4.6, 12], [19.8, 12]], 4.2)} />`,
+  // Ojito de las contraseñas: almendra con iris recortado; tachado, la misma con una barra.
+  eye: html`<path d=${EYE} />${dot(12, 12, 4.7)}<circle cx="12" cy="12" r="2.5" />`,
+  eyeOff: html`<path d=${EYE} />${dot(12, 12, 4.7)}<circle cx="12" cy="12" r="2.5" />${cut('M4.2 19.8L19.8 4.2', 6)}<path d=${bar([[4, 20], [20, 4]], 2.4)} />`,
   check: html`<path d=${bar([[4.8, 12.3], [9.7, 17.2], [19.2, 6.7]], 5.2)} />`,
   warn: html`<path d="M12 2.6c.7 0 1.3.4 1.7 1l7.9 14.2c.7 1.3-.2 2.8-1.7 2.8H4.1c-1.5 0-2.4-1.5-1.7-2.8L10.3 3.6c.4-.6 1-1 1.7-1z" />${cut('M12 9v5', 2.2)}${dot(12, 17.3, 1.35)}`,
   refresh: html`<path d="M11.7 3.31a9.04 9.04 0 1 0 8.7 11.53l-3.39-1.02A5.54 5.54 0 1 1 15.54 8.28L12.83 10.99h8.47V2.52l-3.28 3.28A9.04 9.04 0 0 0 11.7 3.31z" />`,

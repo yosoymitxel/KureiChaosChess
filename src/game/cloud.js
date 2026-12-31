@@ -66,6 +66,37 @@ export async function signUp(email, password) {
   const d = await call('/auth/v1/signup?redirect_to=' + encodeURIComponent(BACK), { method: 'POST', body: { email, password } });
   return toSession(d) ? 'in' : 'confirm';
 }
+// Correos con enlace. Supabase responde igual exista o no la cuenta.
+export const askRecovery = (email) => call('/auth/v1/recover?redirect_to=' + encodeURIComponent(BACK), { method: 'POST', body: { email } });
+export const resendConfirm = (email) => call('/auth/v1/resend?redirect_to=' + encodeURIComponent(BACK), { method: 'POST', body: { type: 'signup', email } });
+
+// Enlace de «Olvidé mi contraseña» abierto en esta pestaña. No abre sesión por sí solo (podría ser ajeno):
+// espera aparte, aguanta una recarga y solo entra al guardar la contraseña nueva.
+const RECOVERY = 'kurei.cloud.recovery';
+let recovery = null;
+try { recovery = JSON.parse(sessionStorage.getItem(RECOVERY)); } catch {}
+const keepRecovery = (r) => { recovery = r; try { r ? sessionStorage.setItem(RECOVERY, JSON.stringify(r)) : sessionStorage.removeItem(RECOVERY); } catch {} };
+export const recoveryEmail = () => recovery?.user.email || null;
+const closeLink = (token) => call('/auth/v1/logout?scope=local', { method: 'POST', token }).catch(() => {});
+export function cancelRecovery() {
+  if (recovery) closeLink(recovery.access_token);
+  keepRecovery(null);
+}
+// 'in' = contraseña cambiada y sesión abierta · 'kept' = cambiada, pero había otra cuenta abierta y se respeta.
+export async function setNewPassword(password) {
+  const r = recovery;
+  try { await call('/auth/v1/user', { method: 'PUT', token: r?.access_token, body: { password } }); }
+  catch (e) { if (e.status === 401 || e.status === 403) { keepRecovery(null); e.code = 'otp_expired'; } throw e; }
+  keepRecovery(null);
+  const open = load();
+  if (open && open.id !== r.user.id) { closeLink(r.access_token); return 'kept'; }
+  toSession(r);
+  return 'in';
+}
+// Un enlace del correo que volvió con error (vencido o ya usado): Ajustes lo cuenta una vez.
+let linkError = null;
+export const cloudLinkError = () => linkError;
+export const clearLinkError = () => { linkError = null; };
 export async function signOut() {
   const s = load();
   keep(null);
@@ -139,11 +170,13 @@ export async function cloudAutoPull() {
 
 // Vuelta desde el enlace del correo: la sesión llega en el hash; se guarda y se limpia la URL.
 try {
-  const h = new URLSearchParams(location.hash.slice(1));
-  // Solo la confirmación de una cuenta nueva y sin otra sesión abierta: un enlace ajeno no cambia de cuenta.
-  if (h.get('access_token') && h.get('type') === 'signup' && !load()) {
+  const h = new URLSearchParams(location.hash.slice(1)), type = h.get('type');
+  const clean = () => history.replaceState(null, '', location.pathname + location.search);
+  // Abre sesión solo la confirmación de una cuenta nueva y sin otra sesión abierta: un enlace ajeno no cambia de cuenta.
+  if (h.get('access_token') && (type === 'recovery' || (type === 'signup' && !load()))) {
     const p = JSON.parse(atob(h.get('access_token').split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-    toSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600, user: { id: p.sub, email: p.email } });
-    history.replaceState(null, '', location.pathname + location.search);
-  }
+    const d = { access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600, user: { id: p.sub, email: p.email } };
+    type === 'recovery' ? keepRecovery(d) : toSession(d);
+    clean();
+  } else if (h.get('error')) { linkError = h.get('error_code') || h.get('error'); clean(); }
 } catch {}

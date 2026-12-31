@@ -34,7 +34,7 @@ import { BOSS_IDS } from '../data/bosses.js';
 import { applyTheme } from '../data/themes.js';
 import { CARDS, HAND_LIMIT, STARTER_CARDS, handFull, pickCardChoices } from '../game/cards.js';
 import { t, tp } from '../i18n/index.js';
-import { cloudAutoSave, cloudAutoPull } from '../game/cloud.js';
+import { cloudAutoSave, cloudAutoPull, recoveryEmail, cloudLinkError } from '../game/cloud.js';
 
 const REST_CARDS = [
   { id: 'extra_mut', name: t('boon.extra_mut', 'Meditar'), desc: t('boon.extra_mut.desc', 'Elige una mutación de entre tres.'), icon: 'scroll', kind: 'rest' },
@@ -61,7 +61,7 @@ const MINI_PRIZES = BAG_CARDS.filter((c) => ['mut', 'extra_rook', 'extra_pawn'].
 const ONE_SHOT =['promoteOne', 'furyNow', 'extraPawn', 'extraRook'];
 
 export function App() {
-  const [screen, setScreen] = useState('menu');
+  const [screen, setScreen] = useState(() => (recoveryEmail() || cloudLinkError() ? 'settings' : 'menu')); // vuelta de un enlace del correo: a Perfil
   const [run, setRunState] = useState(loadRun);
   const [node, setNode] = useState(null);
   const [seats, setSeats] = useState(null);

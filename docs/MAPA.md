@@ -364,7 +364,7 @@ src/game/checkers.js:70 clone
 src/game/checkers.js:74 score
 src/game/checkers.js:76 search
 src/game/checkers.js:91 +botMove
-## src/game/cloud.js (150L)
+## src/game/cloud.js (183L)
 src/game/cloud.js:6 URL_
 src/game/cloud.js:7 KEY
 src/game/cloud.js:8 SESSION
@@ -383,14 +383,26 @@ src/game/cloud.js:49 +cloudUser
 src/game/cloud.js:52 session
 src/game/cloud.js:61 +signIn
 src/game/cloud.js:65 +signUp
-src/game/cloud.js:69 +signOut
-src/game/cloud.js:76 lastCode
-src/game/cloud.js:78 +cloudStopped
-src/game/cloud.js:79 saved
-src/game/cloud.js:81 +cloudUpload
-src/game/cloud.js:92 +cloudAutoSave
-src/game/cloud.js:112 +cloudPeek
-src/game/cloud.js:121 +cloudAutoPull
+src/game/cloud.js:70 +askRecovery
+src/game/cloud.js:71 +resendConfirm
+src/game/cloud.js:75 RECOVERY
+src/game/cloud.js:76 recovery
+src/game/cloud.js:78 keepRecovery
+src/game/cloud.js:79 +recoveryEmail
+src/game/cloud.js:80 closeLink
+src/game/cloud.js:81 +cancelRecovery
+src/game/cloud.js:86 +setNewPassword
+src/game/cloud.js:97 linkError
+src/game/cloud.js:98 +cloudLinkError
+src/game/cloud.js:99 +clearLinkError
+src/game/cloud.js:100 +signOut
+src/game/cloud.js:107 lastCode
+src/game/cloud.js:109 +cloudStopped
+src/game/cloud.js:110 saved
+src/game/cloud.js:112 +cloudUpload
+src/game/cloud.js:123 +cloudAutoSave
+src/game/cloud.js:143 +cloudPeek
+src/game/cloud.js:152 +cloudAutoPull
 ## src/game/connect4.js (109L)
 src/game/connect4.js:2 +ROWS
 src/game/connect4.js:4 +emptyGrid
@@ -974,7 +986,7 @@ src/game/zen.js:375 +addZenSeeds
 src/game/zen.js:382 +pickSeed
 src/game/zen.js:390 +koiHungry
 src/game/zen.js:391 +feedKoi
-## src/i18n/en.js (1398L)
+## src/i18n/en.js (1420L)
 ## src/i18n/index.js (48L)
 src/i18n/index.js:5 +LANGS
 src/i18n/index.js:7 saved
@@ -1201,17 +1213,18 @@ src/ui/hop.js:13 gooOf
 src/ui/hop.js:28 puddle
 src/ui/hop.js:35 +hopPiece
 src/ui/hop.js:74 +popPiece
-## src/ui/icons.js (111L)
+## src/ui/icons.js (115L)
 src/ui/icons.js:8 CUT
 src/ui/icons.js:9 cut
 src/ui/icons.js:10 dot
 src/ui/icons.js:13 f3
 src/ui/icons.js:14 bar
 src/ui/icons.js:19 rot
-src/ui/icons.js:21 P
-src/ui/icons.js:93 OFFSET
-src/ui/icons.js:100 +Icon
-src/ui/icons.js:108 +PieceIcon
+src/ui/icons.js:21 EYE
+src/ui/icons.js:22 P
+src/ui/icons.js:97 OFFSET
+src/ui/icons.js:104 +Icon
+src/ui/icons.js:112 +PieceIcon
 ## src/ui/lib.js (8L)
 src/ui/lib.js:4 +html
 ## src/ui/mini-board.js (76L)
@@ -1360,7 +1373,7 @@ src/ui/screens/scenario.js:32 +MatesScreen
 src/ui/screens/scenario.js:33 +ClockScreen
 src/ui/screens/scenario.js:34 +WitchScreen
 src/ui/screens/scenario.js:35 +BombsScreen
-## src/ui/screens/setup.js (407L)
+## src/ui/screens/setup.js (464L)
 src/ui/screens/setup.js:17 SIDES
 src/ui/screens/setup.js:24 MechPicker
 src/ui/screens/setup.js:38 PrefsCard
@@ -1373,7 +1386,8 @@ src/ui/screens/setup.js:142 +SettingsScreen
 src/ui/screens/setup.js:218 Backup
 src/ui/screens/setup.js:291 ProgressChoice
 src/ui/screens/setup.js:309 Slots
-src/ui/screens/setup.js:330 Cloud
+src/ui/screens/setup.js:330 PassField
+src/ui/screens/setup.js:340 Cloud
 ## src/ui/screens/shop.js (184L)
 src/ui/screens/shop.js:18 CARD_LIST
 src/ui/screens/shop.js:20 +ShopScreen
@@ -1752,7 +1766,7 @@ css/pixel.css:85 /* Sombra de la pieza y koi del estanque del tablero, sin degra
 css/pixel.css:87 /* Fichas de damas (bolos, damas, Conecta 4): disco escalonado 
 css/pixel.css:90 /* El ::before va fuera de :is(), que no admite pseudoelementos
 ## css/proto-diamond.css (83L)
-## css/screens.css (1830L)
+## css/screens.css (1839L)
 css/screens.css:1 /* Screen layouts: menu, map, setup/settings, rewards, game HUD
 css/screens.css:3 /* Curtain wipe between screens: the one authored transition of
 css/screens.css:12 /* Menu: asymmetric, the diorama is the focal point and the tit
@@ -1782,169 +1796,169 @@ css/screens.css:208 /* Setup and settings
 css/screens.css:212 /* Partida local, pestaña Minijuegos: lista de los que se juega
 css/screens.css:217 /* Pantalla ancha (PC, tableta): tarjetas en rejilla de dos col
 css/screens.css:222 /* Ajustes en pantalla ancha: la mesa va arriba a todo el ancho
-css/screens.css:288 /* Muestra de mesa en la tienda: damero de sus casillas sobre s
-css/screens.css:303 /* Rewards
-css/screens.css:306 /* Elegir premio: la carta tocada avanza y las otras se apagan 
-css/screens.css:310 /* En teléfono no caben a lo ancho: abanico superpuesto sin scr
-css/screens.css:323 /* Game: the board is the focal point, the HUD is a score sheet
-css/screens.css:329 /* Organizar: barra de la fase previa, encima del tablero.
-css/screens.css:339 /* Pellizco: el botón cuadrado devuelve el encuadre cuando hay 
-css/screens.css:411 /* Hand of tactic cards: fanned in the bottom-left corner, like
-css/screens.css:412 /* Its own strip under the board, so cards never cover pieces; 
-css/screens.css:413 /* La carta de mano se dibuja siempre a 120px de ancho y el blo
-css/screens.css:422 /* Con lilas la mano llega a 8: el abanico se cierra para caber
-css/screens.css:430 /* Rareza visible en la mano: la gema de la carta grande, en pe
-css/screens.css:441 /* What the aimed card would do: a paper slip centred above the
-css/screens.css:449 /* Foreground moments (src/ui/moments.js). Colour says who bene
-css/screens.css:484 /* Proporcional al título: con px fijos se veía chica en PC y e
-css/screens.css:491 /* Piece demo: a small board with the usual reach (ink dots) an
-css/screens.css:503 /* En móvil (y con la letra píxel, más ancha) el título largo p
-css/screens.css:507 /* Callout tiers: major lands bigger, info reads small and ligh
-css/screens.css:512 /* Trim the line box to cap height so big display text centres 
-css/screens.css:537 /* Overlays
-css/screens.css:543 /* Pausa: solo las mesas que tienes, en una tira que se desliza
-css/screens.css:562 /* Rubber stamp: the result is "stamped" onto the score sheet.
-css/screens.css:569 /* Animation lab (lab.html)
-css/screens.css:586 /* El laboratorio también sirve en móvil: el menú pasa arriba y
-css/screens.css:598 /* Minigames (src/ui/screens/connect4.js …): same table, same t
-css/screens.css:600 /* El tablero mide su hueco real (cqw/cqh), como el tablero gra
-css/screens.css:604 /* En la run el nivel lo fija el piso: se anuncia como dato, si
-css/screens.css:606 /* Ayuda y nivel en un solo botón: las reglas y el selector viv
-css/screens.css:613 /* Minijuegos con tablero vertical: en pantalla ancha el tabler
-css/screens.css:620 /* El texto de turno cambia de largo: reservar dos líneas evita
-css/screens.css:628 /* Cierre de minijuego: misma superficie que los tableros (gran
-css/screens.css:638 /* Onboarding de Yo, Zombi: el paso activo queda encendido y lo
-css/screens.css:655 /* The hole: a dark well cut into the board, so tokens read as 
-css/screens.css:662 /* La ficha fantasma asoma en la casilla donde caería tu próxim
-css/screens.css:666 /* La ficha cuadrada del minijuego, versión lista: misma forma 
-css/screens.css:668 /* Jardín Zen: un karesansui sobre la mesa. Marco de madera, ar
-css/screens.css:677 /* El cantero arranca en 4×4 y crece hasta 8×8: la pantalla man
-css/screens.css:695 /* Clima del jardín: la nieve se posa en todo el cantero; la ll
-css/screens.css:708 /* Las luciérnagas y los efectos pasan del borde del cantero si
-css/screens.css:716 /* En el cantero cada objeto deja aire a los lados: macetas vec
-css/screens.css:718 /* Centrado como las macetas: mismo margen a cada lado (.zn-tra
-css/screens.css:720 /* Luz del farol: las nueve casillas que acelera, recortada por
-css/screens.css:724 /* Las plantas se mecen despacio, cada una a su ritmo (--d).
-css/screens.css:727 /* Burbuja de necesidad, como en PvZ: gota si falta riego, tije
-css/screens.css:740 /* Maceta con planta: anclada a su base, sombra de contacto en 
-css/screens.css:747 /* Descalzado con la pala: se levanta un poco, listo para el gu
-css/screens.css:752 /* Esmalte de la maceta y color de la flor por especie; la vací
-css/screens.css:776 /* Estanque: orilla de musgo, agua con hondura, koi, nenúfares,
-css/screens.css:780 /* Las piedras vectoriales de Kenney son claras para el granito
-css/screens.css:789 /* Estanque vivo (src/view/pond.js): el lienzo llena el agua; e
-css/screens.css:799 /* Musgo, pisadera y farol.
-css/screens.css:810 /* Piedras de la tierra nueva: canto rodado con la cara al sol 
-css/screens.css:818 /* La rama de arce asoma por la esquina y suelta, muy de vez en
-css/screens.css:819 /* Más arriba y algo menor cuanto más grande el cantero: en 8×8
-css/screens.css:828 /* Hojas caídas sobre la arena: se tocan para barrerlas.
-css/screens.css:831 /* Tonos de otoño rojizos (los amarillos se confunden con moned
-css/screens.css:835 /* Asa de las animaciones de la planta: escala desde donde nace
-css/screens.css:837 /* Tierra húmeda tras regar, hasta que la flor abre.
-css/screens.css:839 /* La regadera aparece sobre la maceta, se inclina, riega y se 
-css/screens.css:858 /* Regadera grande con ratón: el aro de lo que alcanza (3×3 cas
-css/screens.css:860 /* El chorro sale del pico mientras la regadera está inclinada;
-css/screens.css:865 /* Herramientas: dibujo común.
-css/screens.css:875 /* La mano: la herramienta elegida acompaña al ratón sobre el j
-css/screens.css:878 /* La mano escala desde la punta de la herramienta (el puntero)
-css/screens.css:882 /* Mazo y bolsa van con su icono, en tinta para leerse sobre la
-css/screens.css:888 /* Mazo y bolsa son iconos con versión vector y píxel: aquí sol
-css/screens.css:895 /* El gesto al tocar: las tijeras bajan al tallo y cortan dos v
-css/screens.css:904 /* El mazo se alza y cae de golpe sobre la piedra.
-css/screens.css:914 /* Mariposa: vuela hasta la flor, bate las alas y se posa.
-css/screens.css:924 /* Alimento de los koi: bolitas que flotan hasta que se las com
-css/screens.css:925 /* Estado del jardín: una línea tranquila bajo el cantero.
-css/screens.css:927 /* Panel: sobres de semillas, herramientas con mango redondo, a
-css/screens.css:938 /* El sobre va cerrado arriba con la costura en zigzag de los s
-css/screens.css:950 /* Herramienta en descanso: un reloj gris encima del icono. El 
-css/screens.css:964 /* Tienda: la acción principal del panel, rellena de latón, con
-css/screens.css:973 /* Ampliar: barra con precio y confirmación; al armarse se pint
-css/screens.css:985 /* Tierra virgen de los anillos: se cava para hacer un tiesto; 
-css/screens.css:986 /* Tierra virgen de los anillos: arena sin rastrillar, más oscu
-css/screens.css:988 /* La tierra sin cavar se marca siempre con su recuadro puntead
-css/screens.css:992 /* Cavada: tierra oscura removida, esperando su maceta.
-css/screens.css:996 /* Galería: grupos de imágenes; las bloqueadas son placeholders
-css/screens.css:999 /* Celdas del mismo ancho: el nombre, corto o largo, no descuad
-css/screens.css:1010 /* Logros en la Galería: los mismos grupos que la pantalla de L
-css/screens.css:1013 /* Un jefe derrotado es un botón: su ficha de siempre, que al t
-css/screens.css:1025 /* Tienda del jardín: monedero, estantería y la marca de lo com
-css/screens.css:1028 /* Jardín Zen en pantalla ancha: el cantero ocupa la izquierda 
-css/screens.css:1034 /* En el teléfono la escena y el panel se apilan con su alto na
-css/screens.css:1051 /* Semillas en la tienda: la flor recortada sobre el verde del 
-css/screens.css:1066 /* Fila de tienda en teléfono: el nombre y la descripción ocupa
-css/screens.css:1079 /* Tienda en pantalla ancha: el catálogo de cartas a la izquier
-css/screens.css:1086 /* En angosto las columnas se deshacen: mano, cartas, semillas,
-css/screens.css:1099 /* Logros: progreso total, grupos con barra y rejilla de fichas
-css/screens.css:1118 /* El logro que se tocó en la Galería destella al llegar.
-css/screens.css:1124 /* Aviso de logro: la ficha sube desde el borde inferior y se v
-css/screens.css:1147 /* La bomba del cañón enemigo lleva su color y un aro carmesí, 
-css/screens.css:1149 /* Puerta de salida, como la del NES: un portón de piedra que s
-css/screens.css:1155 /* Duelo: arena de papel con dos peanas en diagonal, como los c
-css/screens.css:1175 /* La barra baja de golpe y deja detrás, un instante, el trozo 
-css/screens.css:1194 /* Fusión: bandeja de madera con huecos; cada ficha es una losa
-css/screens.css:1232 /* Tablero del Bomberman con cuerpo: la losa del cantero, celda
-css/screens.css:1240 /* El marco de losa: el mismo para el tablero de minijuego (Boa
-css/screens.css:1259 /* La figura va SOBRE su peana: sin z-index la peana la tapaba 
-css/screens.css:1272 /* En la fila del fondo la figura se contiene para que la cabez
-css/screens.css:1287 /* Matamarcianos: la bola en vuelo, las vidas y el mando de dos
-css/screens.css:1292 /* Tu fila, marcada: pisarla cuesta una vida.
-css/screens.css:1299 /* Hockey de mesa: un tablero de 6×10 hace de mesa, la banda es
-css/screens.css:1312 /* Rayas de la mesa: la central, el círculo de saque y el área 
-css/screens.css:1321 /* Lo que se mueve: origen arriba a la izquierda y el script po
-css/screens.css:1325 /* La peana es la huella que choca; la torre se alza sobre ella
-css/screens.css:1336 /* Regla de los siete segundos: los tres últimos, el disco parp
-css/screens.css:1344 /* La mesa es alta: en el teléfono el escenario le da más alto 
-css/screens.css:1347 /* Píxel: losas del tema en las casillas y lo redondo, octógono
-css/screens.css:1356 /* La cámara de Ajustes (Cenital, Mesa, Épica) inclina también 
-css/screens.css:1362 /* Solo las mesas de física (hockey, golf, billar), mucho menos
-css/screens.css:1369 /* Billar: la mesa del hockey con banda de madera ancha (como e
-css/screens.css:1375 /* Bolos: la pista del billar con canaletas y línea de tiro; lo
-css/screens.css:1379 /* Los bolos, de pie como en el tablero: peana pequeña y figura
-css/screens.css:1386 /* Papa caliente: la mesa del billar redondo con piezas; la bom
-css/screens.css:1392 /* La bomba es la de Bomberman (.bm-bomb), con la mecha en segu
-css/screens.css:1394 /* Billar redondo: mesa circular con casillas de tablero, cuatr
-css/screens.css:1405 /* Tronera: agujero hondo con aro de latón, todo dentro de su c
-css/screens.css:1409 /* Fichas, bolas y lanzador son la ficha de damas (.bm-tok) vis
-css/screens.css:1420 /* Píxel: sin curvas en todo el juego; la mesa redonda es un cí
-css/screens.css:1423 /* En píxel, la banda es un aro escalonado (máscara de 40×40 ca
-css/screens.css:1428 /* En píxel, la tronera es un círculo dibujado en píxeles (12×1
-css/screens.css:1430 /* Golf de mesa: la misma mesa del hockey con suelos (arena, hi
-css/screens.css:1432 /* Lo que asoma por encima de la fila de arriba (banderín, figu
-css/screens.css:1449 /* Banderín: mástil de tinta y gallardete bermellón, dibujado e
-css/screens.css:1464 /* Peón levantado mientras se arrastra, y la casilla a la que i
-css/screens.css:1468 /* La valla cae en su sitio con un golpe seco.
-css/screens.css:1481 /* El aro de vida del tablero (pc-hp) a escala de casilla, dent
-css/screens.css:1485 /* En pantallas bajas el tablero vale más que el chrome: menos 
-css/screens.css:1487 /* En el teléfono la compra se aprieta a una fila de ficha y pr
-css/screens.css:1493 /* Reloj de turno (minis cronometrados): barra que se vacía; en
-css/screens.css:1499 /* Estado de los minis sobre la losa: ficha de monedas y contad
-css/screens.css:1502 /* Contadores en fila: un punto por unidad; apagado queda lo ga
-css/screens.css:1506 /* La última oleada es la horda: su punto es un banderín bermel
-css/screens.css:1508 /* Carriles de lanzamiento: velo claro (--zone), distinto del v
-css/screens.css:1510 /* El número del carril en su esquina: es la tecla que lo lanza
-css/screens.css:1512 /* La bolera es apaisada: su escenario no reserva el alto pensa
-css/screens.css:1516 /* La línea roja del original: hasta ahí se lanza.
-css/screens.css:1518 /* La ficha que rueda va como elemento para que Motion la pueda
-css/screens.css:1519 /* La ficha es una pieza de damas vista en perspectiva: disco c
-css/screens.css:1529 /* Cara o cruz: la misma ficha, de canto a cara; marfil por del
-css/screens.css:1547 /* Avance de la oleada con el banderín de la horda al 70 %.
-css/screens.css:1554 /* La cinta: las fichas que vienen, la primera se lanza al toca
-css/screens.css:1566 /* Copias de un paso ya jugado: la pieza que cae y la ficha que
-css/screens.css:1571 /* Selector de mecánicas de la run: favorita en latón, vetada t
-css/screens.css:1575 /* «Ver todo»: fichas de una línea; el estado lo dicen el color
-css/screens.css:1585 /* Mobile-first repair: keep the game surface visible instead o
-css/screens.css:1616 /* The animation lab must give its remaining viewport to the li
-css/screens.css:1658 /* Móvil: «Cómo se juega» va arriba a la derecha, a la altura d
-css/screens.css:1675 /* Copia de seguridad (Ajustes): el código se pega en un recuad
-css/screens.css:1688 /* Botones de Perfil y Copia: tres por fila, icono arriba, sin 
-css/screens.css:1699 /* Semilla que suelta algo del tablero (popSeed): flota sobre t
-css/screens.css:1710 /* Reference APK renderer: a separate green/pixel signature, di
-css/screens.css:1725 /* Mando de teledirigido (Jardín de Agua y carrera de barquitos
-css/screens.css:1731 /* Jardín de Agua: el estanque entero en un marco de madera, co
-css/screens.css:1741 /* Carrera de barquitos: el estanque en vertical, con orilla e 
-css/screens.css:1760 /* Nitro: el botón de herramienta del jardín, con el mismo relo
-css/screens.css:1771 /* Mando: al manejar se esconde el panel (el agua ocupa su siti
-css/screens.css:1784 /* Entrar a pantalla completa: el agua crece desde su sitio.
-css/screens.css:1788 /* En el PC el selector de jardines sube a la barra de arriba: 
-css/screens.css:1793 /* Regalo diario: tira de 7 (el último, cofre) y lo que trajo.
+css/screens.css:290 /* Muestra de mesa en la tienda: damero de sus casillas sobre s
+css/screens.css:305 /* Rewards
+css/screens.css:308 /* Elegir premio: la carta tocada avanza y las otras se apagan 
+css/screens.css:312 /* En teléfono no caben a lo ancho: abanico superpuesto sin scr
+css/screens.css:325 /* Game: the board is the focal point, the HUD is a score sheet
+css/screens.css:331 /* Organizar: barra de la fase previa, encima del tablero.
+css/screens.css:341 /* Pellizco: el botón cuadrado devuelve el encuadre cuando hay 
+css/screens.css:413 /* Hand of tactic cards: fanned in the bottom-left corner, like
+css/screens.css:414 /* Its own strip under the board, so cards never cover pieces; 
+css/screens.css:415 /* La carta de mano se dibuja siempre a 120px de ancho y el blo
+css/screens.css:424 /* Con lilas la mano llega a 8: el abanico se cierra para caber
+css/screens.css:432 /* Rareza visible en la mano: la gema de la carta grande, en pe
+css/screens.css:443 /* What the aimed card would do: a paper slip centred above the
+css/screens.css:451 /* Foreground moments (src/ui/moments.js). Colour says who bene
+css/screens.css:486 /* Proporcional al título: con px fijos se veía chica en PC y e
+css/screens.css:493 /* Piece demo: a small board with the usual reach (ink dots) an
+css/screens.css:505 /* En móvil (y con la letra píxel, más ancha) el título largo p
+css/screens.css:509 /* Callout tiers: major lands bigger, info reads small and ligh
+css/screens.css:514 /* Trim the line box to cap height so big display text centres 
+css/screens.css:539 /* Overlays
+css/screens.css:545 /* Pausa: solo las mesas que tienes, en una tira que se desliza
+css/screens.css:564 /* Rubber stamp: the result is "stamped" onto the score sheet.
+css/screens.css:571 /* Animation lab (lab.html)
+css/screens.css:588 /* El laboratorio también sirve en móvil: el menú pasa arriba y
+css/screens.css:600 /* Minigames (src/ui/screens/connect4.js …): same table, same t
+css/screens.css:602 /* El tablero mide su hueco real (cqw/cqh), como el tablero gra
+css/screens.css:606 /* En la run el nivel lo fija el piso: se anuncia como dato, si
+css/screens.css:608 /* Ayuda y nivel en un solo botón: las reglas y el selector viv
+css/screens.css:615 /* Minijuegos con tablero vertical: en pantalla ancha el tabler
+css/screens.css:622 /* El texto de turno cambia de largo: reservar dos líneas evita
+css/screens.css:630 /* Cierre de minijuego: misma superficie que los tableros (gran
+css/screens.css:640 /* Onboarding de Yo, Zombi: el paso activo queda encendido y lo
+css/screens.css:657 /* The hole: a dark well cut into the board, so tokens read as 
+css/screens.css:664 /* La ficha fantasma asoma en la casilla donde caería tu próxim
+css/screens.css:668 /* La ficha cuadrada del minijuego, versión lista: misma forma 
+css/screens.css:670 /* Jardín Zen: un karesansui sobre la mesa. Marco de madera, ar
+css/screens.css:679 /* El cantero arranca en 4×4 y crece hasta 8×8: la pantalla man
+css/screens.css:697 /* Clima del jardín: la nieve se posa en todo el cantero; la ll
+css/screens.css:710 /* Las luciérnagas y los efectos pasan del borde del cantero si
+css/screens.css:718 /* En el cantero cada objeto deja aire a los lados: macetas vec
+css/screens.css:720 /* Centrado como las macetas: mismo margen a cada lado (.zn-tra
+css/screens.css:722 /* Luz del farol: las nueve casillas que acelera, recortada por
+css/screens.css:726 /* Las plantas se mecen despacio, cada una a su ritmo (--d).
+css/screens.css:729 /* Burbuja de necesidad, como en PvZ: gota si falta riego, tije
+css/screens.css:742 /* Maceta con planta: anclada a su base, sombra de contacto en 
+css/screens.css:749 /* Descalzado con la pala: se levanta un poco, listo para el gu
+css/screens.css:754 /* Esmalte de la maceta y color de la flor por especie; la vací
+css/screens.css:778 /* Estanque: orilla de musgo, agua con hondura, koi, nenúfares,
+css/screens.css:782 /* Las piedras vectoriales de Kenney son claras para el granito
+css/screens.css:791 /* Estanque vivo (src/view/pond.js): el lienzo llena el agua; e
+css/screens.css:801 /* Musgo, pisadera y farol.
+css/screens.css:812 /* Piedras de la tierra nueva: canto rodado con la cara al sol 
+css/screens.css:820 /* La rama de arce asoma por la esquina y suelta, muy de vez en
+css/screens.css:821 /* Más arriba y algo menor cuanto más grande el cantero: en 8×8
+css/screens.css:830 /* Hojas caídas sobre la arena: se tocan para barrerlas.
+css/screens.css:833 /* Tonos de otoño rojizos (los amarillos se confunden con moned
+css/screens.css:837 /* Asa de las animaciones de la planta: escala desde donde nace
+css/screens.css:839 /* Tierra húmeda tras regar, hasta que la flor abre.
+css/screens.css:841 /* La regadera aparece sobre la maceta, se inclina, riega y se 
+css/screens.css:860 /* Regadera grande con ratón: el aro de lo que alcanza (3×3 cas
+css/screens.css:862 /* El chorro sale del pico mientras la regadera está inclinada;
+css/screens.css:867 /* Herramientas: dibujo común.
+css/screens.css:877 /* La mano: la herramienta elegida acompaña al ratón sobre el j
+css/screens.css:880 /* La mano escala desde la punta de la herramienta (el puntero)
+css/screens.css:884 /* Mazo y bolsa van con su icono, en tinta para leerse sobre la
+css/screens.css:890 /* Mazo y bolsa son iconos con versión vector y píxel: aquí sol
+css/screens.css:897 /* El gesto al tocar: las tijeras bajan al tallo y cortan dos v
+css/screens.css:906 /* El mazo se alza y cae de golpe sobre la piedra.
+css/screens.css:916 /* Mariposa: vuela hasta la flor, bate las alas y se posa.
+css/screens.css:926 /* Alimento de los koi: bolitas que flotan hasta que se las com
+css/screens.css:927 /* Estado del jardín: una línea tranquila bajo el cantero.
+css/screens.css:929 /* Panel: sobres de semillas, herramientas con mango redondo, a
+css/screens.css:940 /* El sobre va cerrado arriba con la costura en zigzag de los s
+css/screens.css:952 /* Herramienta en descanso: un reloj gris encima del icono. El 
+css/screens.css:966 /* Tienda: la acción principal del panel, rellena de latón, con
+css/screens.css:975 /* Ampliar: barra con precio y confirmación; al armarse se pint
+css/screens.css:987 /* Tierra virgen de los anillos: se cava para hacer un tiesto; 
+css/screens.css:988 /* Tierra virgen de los anillos: arena sin rastrillar, más oscu
+css/screens.css:990 /* La tierra sin cavar se marca siempre con su recuadro puntead
+css/screens.css:994 /* Cavada: tierra oscura removida, esperando su maceta.
+css/screens.css:998 /* Galería: grupos de imágenes; las bloqueadas son placeholders
+css/screens.css:1001 /* Celdas del mismo ancho: el nombre, corto o largo, no descuad
+css/screens.css:1012 /* Logros en la Galería: los mismos grupos que la pantalla de L
+css/screens.css:1015 /* Un jefe derrotado es un botón: su ficha de siempre, que al t
+css/screens.css:1027 /* Tienda del jardín: monedero, estantería y la marca de lo com
+css/screens.css:1030 /* Jardín Zen en pantalla ancha: el cantero ocupa la izquierda 
+css/screens.css:1036 /* En el teléfono la escena y el panel se apilan con su alto na
+css/screens.css:1053 /* Semillas en la tienda: la flor recortada sobre el verde del 
+css/screens.css:1068 /* Fila de tienda en teléfono: el nombre y la descripción ocupa
+css/screens.css:1081 /* Tienda en pantalla ancha: el catálogo de cartas a la izquier
+css/screens.css:1088 /* En angosto las columnas se deshacen: mano, cartas, semillas,
+css/screens.css:1101 /* Logros: progreso total, grupos con barra y rejilla de fichas
+css/screens.css:1120 /* El logro que se tocó en la Galería destella al llegar.
+css/screens.css:1126 /* Aviso de logro: la ficha sube desde el borde inferior y se v
+css/screens.css:1149 /* La bomba del cañón enemigo lleva su color y un aro carmesí, 
+css/screens.css:1151 /* Puerta de salida, como la del NES: un portón de piedra que s
+css/screens.css:1157 /* Duelo: arena de papel con dos peanas en diagonal, como los c
+css/screens.css:1177 /* La barra baja de golpe y deja detrás, un instante, el trozo 
+css/screens.css:1196 /* Fusión: bandeja de madera con huecos; cada ficha es una losa
+css/screens.css:1234 /* Tablero del Bomberman con cuerpo: la losa del cantero, celda
+css/screens.css:1242 /* El marco de losa: el mismo para el tablero de minijuego (Boa
+css/screens.css:1261 /* La figura va SOBRE su peana: sin z-index la peana la tapaba 
+css/screens.css:1274 /* En la fila del fondo la figura se contiene para que la cabez
+css/screens.css:1289 /* Matamarcianos: la bola en vuelo, las vidas y el mando de dos
+css/screens.css:1294 /* Tu fila, marcada: pisarla cuesta una vida.
+css/screens.css:1301 /* Hockey de mesa: un tablero de 6×10 hace de mesa, la banda es
+css/screens.css:1314 /* Rayas de la mesa: la central, el círculo de saque y el área 
+css/screens.css:1323 /* Lo que se mueve: origen arriba a la izquierda y el script po
+css/screens.css:1327 /* La peana es la huella que choca; la torre se alza sobre ella
+css/screens.css:1338 /* Regla de los siete segundos: los tres últimos, el disco parp
+css/screens.css:1346 /* La mesa es alta: en el teléfono el escenario le da más alto 
+css/screens.css:1349 /* Píxel: losas del tema en las casillas y lo redondo, octógono
+css/screens.css:1358 /* La cámara de Ajustes (Cenital, Mesa, Épica) inclina también 
+css/screens.css:1364 /* Solo las mesas de física (hockey, golf, billar), mucho menos
+css/screens.css:1371 /* Billar: la mesa del hockey con banda de madera ancha (como e
+css/screens.css:1377 /* Bolos: la pista del billar con canaletas y línea de tiro; lo
+css/screens.css:1381 /* Los bolos, de pie como en el tablero: peana pequeña y figura
+css/screens.css:1388 /* Papa caliente: la mesa del billar redondo con piezas; la bom
+css/screens.css:1394 /* La bomba es la de Bomberman (.bm-bomb), con la mecha en segu
+css/screens.css:1396 /* Billar redondo: mesa circular con casillas de tablero, cuatr
+css/screens.css:1407 /* Tronera: agujero hondo con aro de latón, todo dentro de su c
+css/screens.css:1411 /* Fichas, bolas y lanzador son la ficha de damas (.bm-tok) vis
+css/screens.css:1422 /* Píxel: sin curvas en todo el juego; la mesa redonda es un cí
+css/screens.css:1425 /* En píxel, la banda es un aro escalonado (máscara de 40×40 ca
+css/screens.css:1430 /* En píxel, la tronera es un círculo dibujado en píxeles (12×1
+css/screens.css:1432 /* Golf de mesa: la misma mesa del hockey con suelos (arena, hi
+css/screens.css:1434 /* Lo que asoma por encima de la fila de arriba (banderín, figu
+css/screens.css:1451 /* Banderín: mástil de tinta y gallardete bermellón, dibujado e
+css/screens.css:1466 /* Peón levantado mientras se arrastra, y la casilla a la que i
+css/screens.css:1470 /* La valla cae en su sitio con un golpe seco.
+css/screens.css:1483 /* El aro de vida del tablero (pc-hp) a escala de casilla, dent
+css/screens.css:1487 /* En pantallas bajas el tablero vale más que el chrome: menos 
+css/screens.css:1489 /* En el teléfono la compra se aprieta a una fila de ficha y pr
+css/screens.css:1495 /* Reloj de turno (minis cronometrados): barra que se vacía; en
+css/screens.css:1501 /* Estado de los minis sobre la losa: ficha de monedas y contad
+css/screens.css:1504 /* Contadores en fila: un punto por unidad; apagado queda lo ga
+css/screens.css:1508 /* La última oleada es la horda: su punto es un banderín bermel
+css/screens.css:1510 /* Carriles de lanzamiento: velo claro (--zone), distinto del v
+css/screens.css:1512 /* El número del carril en su esquina: es la tecla que lo lanza
+css/screens.css:1514 /* La bolera es apaisada: su escenario no reserva el alto pensa
+css/screens.css:1518 /* La línea roja del original: hasta ahí se lanza.
+css/screens.css:1520 /* La ficha que rueda va como elemento para que Motion la pueda
+css/screens.css:1521 /* La ficha es una pieza de damas vista en perspectiva: disco c
+css/screens.css:1531 /* Cara o cruz: la misma ficha, de canto a cara; marfil por del
+css/screens.css:1549 /* Avance de la oleada con el banderín de la horda al 70 %.
+css/screens.css:1556 /* La cinta: las fichas que vienen, la primera se lanza al toca
+css/screens.css:1568 /* Copias de un paso ya jugado: la pieza que cae y la ficha que
+css/screens.css:1573 /* Selector de mecánicas de la run: favorita en latón, vetada t
+css/screens.css:1577 /* «Ver todo»: fichas de una línea; el estado lo dicen el color
+css/screens.css:1587 /* Mobile-first repair: keep the game surface visible instead o
+css/screens.css:1618 /* The animation lab must give its remaining viewport to the li
+css/screens.css:1660 /* Móvil: «Cómo se juega» va arriba a la derecha, a la altura d
+css/screens.css:1677 /* Copia de seguridad (Ajustes): el código se pega en un recuad
+css/screens.css:1690 /* Botones de Perfil y Copia: tres por fila, icono arriba, sin 
+css/screens.css:1708 /* Semilla que suelta algo del tablero (popSeed): flota sobre t
+css/screens.css:1719 /* Reference APK renderer: a separate green/pixel signature, di
+css/screens.css:1734 /* Mando de teledirigido (Jardín de Agua y carrera de barquitos
+css/screens.css:1740 /* Jardín de Agua: el estanque entero en un marco de madera, co
+css/screens.css:1750 /* Carrera de barquitos: el estanque en vertical, con orilla e 
+css/screens.css:1769 /* Nitro: el botón de herramienta del jardín, con el mismo relo
+css/screens.css:1780 /* Mando: al manejar se esconde el panel (el agua ocupa su siti
+css/screens.css:1793 /* Entrar a pantalla completa: el agua crece desde su sitio.
+css/screens.css:1797 /* En el PC el selector de jardines sube a la barra de arriba: 
+css/screens.css:1802 /* Regalo diario: tira de 7 (el último, cofre) y lo que trajo.
 ## css/tokens.css (51L)
 css/tokens.css:1 /* Design tokens. Reasons for each choice live in DESIGN.md.

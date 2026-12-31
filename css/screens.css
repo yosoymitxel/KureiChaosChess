@@ -243,6 +243,8 @@
   .settings .set-camera { grid-area: camera; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; align-items: start; }
   .settings .set-toggles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
   .settings .theme-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  /* Los filtros van en una tarjeta angosta: tantas columnas como entren, no las de las mesas. */
+  .settings .filter-menu .theme-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
 }
 @media (min-width: 980px) {
   .settings .theme-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); }
@@ -541,7 +543,7 @@ button.chip:hover, button.chip[aria-pressed="true"] { background: color-mix(in o
 .pause-grid .wide { grid-column: 1 / -1; }
 .pause-toggles .setting-row { padding-top: 8px; }
 /* Pausa: solo las mesas que tienes, en una tira que se desliza de lado si no caben. */
-.theme-strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 3px 3px 6px; margin: 0 -3px; overscroll-behavior-x: contain; }
+.theme-strip { display: flex; flex: none; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 3px 3px 6px; margin: 0 -3px; overscroll-behavior-x: contain; }
 .theme-pick { flex: 0 0 64px; padding: 0; border: 0; background: none; cursor: pointer; scroll-snap-align: start; border-radius: 10px; }
 .theme-pick.on .theme-look { outline: 3px solid var(--accent); outline-offset: 2px; }
 .theme-pick .theme-look { padding: 3px; box-shadow: inset 0 0 0 3px var(--lk-t); }
@@ -1675,7 +1677,7 @@ button.gal-item { padding: 0; border: 0; background: none; font: inherit; cursor
 /* Copia de seguridad (Ajustes): el código se pega en un recuadro de texto. */
 :is(.backup-code, .cloud-field) { width: 100%; padding: 8px 10px; border: 2px solid var(--ink); border-radius: var(--r-sm); background: var(--paper); color: var(--ink); font: 12px/1.4 ui-monospace, monospace; resize: vertical; word-break: break-all; }
 .cloud-field { font: inherit; resize: none; }
-.cloud { display: grid; gap: 8px; }
+.cloud { display: grid; align-content: start; gap: 8px; }
 .cloud-clash { display: grid; gap: 8px; padding: 12px; border-radius: var(--r-md); background: color-mix(in oklch, var(--paper-2), var(--ink) 6%); }
 .cloud-clash h3 { margin: 0; font-size: 16px; }
 .clash-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -1695,6 +1697,13 @@ button.gal-item { padding: 0; border: 0; background: none; font: inherit; cursor
 .slot-name { display: grid; flex: 1; min-width: 0; }
 .slot-name small { color: var(--ink-2); font-size: 13px; }
 .cloud-form { display: grid; gap: 8px; }
+.cloud-form .cloud-field { box-sizing: border-box; min-height: 44px; }
+.cloud-field:read-only { background: var(--paper-2); }
+.set-actions.two { grid-template-columns: repeat(2, 1fr); }
+.pass-field { position: relative; }
+.pass-field .cloud-field { padding-right: 46px; }
+.pass-field ::-ms-reveal { display: none; }
+.pass-eye { position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; width: 44px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink); cursor: pointer; }
 
 /* Semilla que suelta algo del tablero (popSeed): flota sobre todo, centrada en su punto. */
 .seed-pop { position: fixed; z-index: 60; width: 40px; height: 40px; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 3px 2px oklch(0 0 0 / 0.35)); }
